@@ -1,0 +1,2670 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+<title>EMT untuk Perhitungan Aljabar</title>
+<LINK REL="stylesheet" TYPE="text/css" HREF="euler.css">
+</head>
+
+<body>
+<h1 class="title">Febriano 25030630042 - EMT untuk Perhitungan Aljabar</h1>
+<p class="comment">Pada notebook ini Anda belajar menggunakan EMT untuk melakukan berbagai perhitungan
+terkait dengan materi atau topik dalam Aljabar. Kegiatan yang harus Anda lakukan adalah
+sebagai berikut:
+</p>
+<ul class="comment">
+<li>
+Membaca secara cermat dan teliti notebook ini;
+</li>
+<li>
+Menerjemahkan teks bahasa Inggris ke bahasa Indonesia;
+</li>
+<li>
+Mencoba contoh-contoh perhitungan (perintah EMT) dengan cara meng-ENTER setiap
+perintah EMT yang ada (pindahkan kursor ke baris perintah)
+</li>
+<li>
+Jika perlu Anda dapat memodifikasi perintah yang ada dan memberikan
+keterangan/penjelasan tambahan terkait hasilnya.
+</li>
+<li>
+Menyisipkan baris-baris perintah baru untuk mengerjakan soal-soal Aljabar dari file
+PDF yang saya berikan;
+</li>
+<li>
+Memberi catatan hasilnya.
+</li>
+<li>
+Jika perlu tuliskan soalnya pada teks notebook (menggunakan format LaTeX).
+</li>
+<li>
+Gunakan tampilan hasil semua perhitungan yang eksak atau simbolik dengan format
+LaTeX. (Seperti contoh-contoh pada notebook ini.)
+</li>
+</ul>
+<h2 class="comment">Contoh pertama</h2>
+<p class="comment">Menyederhanakan bentuk aljabar:
+</p>
+<pre class="prompt">&gt;$&amp;6*x^(-3)*y^5*-7*x^2*y^(-9)
+</pre>
+<p class="image">
+<img class="euler" src="images/gemini-code-1796116448804-001-large.png" srcset="images/gemini-code-1796116448804-001-large.png 1x, images/gemini-code-1796116448804-001-large.png 3x" width="38" height="34" alt="gemini-code-1796116448804" />
+</p>
+<p class="comment">Menjabarkan:
+</p>
+<pre class="prompt">&gt;$&amp;showev('expand((6*x^(-3)+y^5)*(-7*x^2-y^(-9))))
+</pre>
+<p class="image">
+<img class="euler" src="images/gemini-code-1796116448804-002-large.png" srcset="images/gemini-code-1796116448804-002-large.png 1x, images/gemini-code-1796116448804-002-large.png 3x" width="445" height="36" alt="gemini-code-1796116448804" />
+</p>
+<h2 class="comment">Baris Perintah (The Command Line)</h2>
+<p class="comment">Sebuah baris perintah pada Euler terdiri dari satu atau beberapa perintah Euler yang diikuti oleh
+titik koma ";" atau koma ",". Titik koma mencegah pencetakan
+hasil. Koma setelah perintah terakhir dapat dihilangkan.
+</p>
+<p class="comment">Baris perintah berikut hanya akan mencetak hasil dari ekspresi, bukan
+penetapan variabel (assignment) maupun perintah formatnya.
+</p>
+<pre class="prompt">&gt;r:=2; h:=4; pi*r^2*h/3
+</pre>
+<pre class="output">16.7551608191
+</pre>
+<p class="comment">Perintah-perintah harus dipisahkan dengan spasi. Baris perintah berikut mencetak
+kedua hasilnya.
+</p>
+<pre class="prompt">&gt;pi*2*r*h, %+2*pi*r*h // Ingat tanda % menyatakan hasil perhitungan terakhir sebelumnya
+</pre>
+<pre class="output">50.2654824574
+100.530964915
+</pre>
+<p class="comment">Baris perintah dieksekusi sesuai urutan pengguna menekan tombol return (Enter). Jadi Anda mendapatkan
+nilai baru setiap kali mengeksekusi baris kedua.
+</p>
+<pre class="prompt">&gt;x := 1;
+&gt;x := cos(x) // nilai cosinus (x dalam radian)
+</pre>
+<pre class="output">0.540302305868
+</pre>
+<pre class="prompt">&gt;x := cos(x)
+</pre>
+<pre class="output">0.857553215846
+</pre>
+<p class="comment">Jika dua baris dihubungkan dengan "..." maka kedua baris tersebut akan selalu dieksekusi
+secara bersamaan.
+</p>
+<pre class="prompt">&gt;x := 1.5; ...
+ x := (x+2/x)/2, x := (x+2/x)/2, x := (x+2/x)/2, 
+</pre>
+<pre class="output">1.41666666667
+1.41421568627
+1.41421356237
+</pre>
+<p class="comment">Ini juga merupakan cara yang baik untuk membagi perintah yang panjang menjadi dua baris atau lebih. Anda
+dapat menekan Ctrl+Return untuk membagi baris menjadi dua pada posisi kursor saat ini,
+atau Ctrl+Back untuk menggabungkan baris kembali.
+</p>
+<p class="comment">Untuk melipat (fold) semua multi-baris, tekan Ctrl+L. Maka baris-baris berikutnya hanya akan
+terlihat jika salah satunya sedang disorot/fokus. Untuk melipat satu multi-baris saja, awali
+baris pertama dengan "%+ ".
+</p>
+<pre class="prompt">&gt;%+ x=4+5; ...
+  // This line will not be visible once the cursor is off the line
+</pre>
+<p class="comment">Baris yang diawali dengan %% akan sepenuhnya tidak terlihat (tersembunyi).
+</p>
+<pre class="output">81
+</pre>
+<p class="comment">Euler mendukung perulangan (loop) dalam baris perintah, selama muat dalam satu
+baris tunggal atau multi-baris. Di dalam program, batasan ini tentu saja tidak
+berlaku. Untuk informasi lebih lanjut, silakan lihat pengantar berikut.
+</p>
+<pre class="prompt">&gt;x=1; for i=1 to 5; x := (x+2/x)/2, end; // menghitung akar 2
+</pre>
+<pre class="output">1.5
+1.41666666667
+1.41421568627
+1.41421356237
+1.41421356237
+</pre>
+<p class="comment">Penggunaan multi-baris diperbolehkan. Pastikan baris diakhiri dengan " ...".
+</p>
+<pre class="prompt">&gt;x := 1.5; // comments go here before the ...
+ repeat xnew:=(x+2/x)/2; until xnew~=x; ...
+    x := xnew; ...
+ end; ...
+ x,
+</pre>
+<pre class="output">1.41421356237
+</pre>
+<p class="comment">Struktur kondisional (percabangan) juga dapat berfungsi.
+</p>
+<pre class="prompt">&gt;if E^pi&gt;pi^E; then "Thought so!", endif;
+</pre>
+<pre class="output">Thought so!
+</pre>
+<p class="comment">Saat Anda mengeksekusi perintah, kursor dapat berada di posisi mana saja pada baris
+perintah tersebut. Anda dapat kembali ke perintah sebelumnya atau melompat ke perintah berikutnya menggunakan
+tombol panah. Atau Anda dapat mengeklik bagian komentar di atas perintah
+untuk langsung menuju perintah tersebut.
+</p>
+<p class="comment">Saat Anda menggerakkan kursor di sepanjang baris, pasangan tanda kurung buka dan tutup
+akan disorot (highlight). Perhatikan juga baris status. Setelah
+tanda kurung buka pada fungsi sqrt(), baris status akan menampilkan
+teks bantuan untuk fungsi tersebut. Eksekusi perintah dengan tombol return (Enter).
+</p>
+<pre class="prompt">&gt;sqrt(sin(10Â°)/cos(20Â°))
+</pre>
+<pre class="output">Variable Â not found!
+Error in degree
+Error in:
+sqrt(sin(10Â°)/cos(20Â°)) ...
+             ^
+</pre>
+<p class="comment">Untuk melihat bantuan bagi perintah terbaru, buka jendela bantuan dengan F1. Di sana,
+Anda dapat memasukkan teks untuk dicari. Pada baris yang kosong, bantuan mengenai jendela
+bantuan akan ditampilkan. Anda dapat menekan escape (Esc) untuk menghapus baris, atau menutup
+jendela bantuan.
+</p>
+<p class="comment">Anda dapat mengeklik ganda pada perintah mana pun untuk membuka bantuan perintah tersebut. Coba
+klik ganda pada perintah exp di bawah ini pada baris perintah.
+</p>
+<pre class="prompt">&gt;exp(log(2.5))
+</pre>
+<pre class="output">2.5
+</pre>
+<p class="comment">Anda juga dapat menyalin dan menempel (copy and paste) di Euler. Gunakan Ctrl-C dan Ctrl-V untuk ini. Untuk menandai
+teks, seret mouse atau gunakan tombol shift bersama tombol panah mana saja. Selain itu,
+Anda dapat menyalin tanda kurung yang disorot.
+</p>
+<h2 class="comment">Sintaks Dasar (Basic Syntax)</h2>
+<p class="comment">Euler mengenali fungsi-fungsi matematika yang umum. Seperti yang Anda lihat di atas, fungsi
+trigonometri bekerja dalam radian atau derajat. Untuk mengonversi ke derajat, tambahkan simbol derajat
+(dengan tombol F7) ke nilainya, atau gunakan fungsi rad(x). Fungsi akar kuadrat
+disebut sqrt di Euler. Tentu saja, x^(1/2) juga bisa digunakan.
+</p>
+<p class="comment">Untuk menetapkan nilai variabel, gunakan "=" atau ":=". Demi kejelasan, pengantar ini
+menggunakan bentuk yang kedua. Spasi tidak berpengaruh, namun spasi antar-perintah tetap diperlukan.
+</p>
+<p class="comment">Beberapa perintah dalam satu baris dipisahkan dengan "," atau ";". Titik koma menyembunyikan
+keluaran (output) dari perintah. Pada akhir baris perintah, tanda "," diasumsikan ada jika ";" tidak
+ditulis.
+</p>
+<pre class="prompt">&gt;g:=9.81; t:=2.5; 1/2*g*t^2
+</pre>
+<pre class="output">30.65625
+</pre>
+<p class="comment">EMT menggunakan sintaks pemrograman untuk ekspresi matematika. Untuk memasukkan
+</p>
+<p class="comment">Anda harus memasang tanda kurung yang tepat dan menggunakan / untuk pecahan. Perhatikan tanda kurung
+yang disorot sebagai bantuan. Perlu diingat bahwa konstanta Euler e dinamai E di EMT.
+</p>
+<pre class="prompt">&gt;E^2*(1/(3+4*log(0.6))+1/7)
+</pre>
+<pre class="output">8.77908249441
+</pre>
+<p class="comment">Untuk menghitung ekspresi rumit seperti
+</p>
+<p class="comment">Anda perlu memasukkannya dalam bentuk satu baris.
+</p>
+<pre class="prompt">&gt;((1/7 + 1/8 + 2) / (1/3 + 1/2))^2 * pi
+</pre>
+<pre class="output">23.2671801626
+</pre>
+<p class="comment">Berhati-hatilah dalam memberi tanda kurung di sekitar sub-ekspresi yang perlu dihitung terlebih dahulu. 
+EMT membantu Anda dengan menyorot ekspresi yang ditutup oleh tanda kurung tutup. 
+Anda juga harus mengetikkan nama "pi" untuk huruf Yunani pi.
+</p>
+<p class="comment">Hasil dari perhitungan ini berupa bilangan titik mengambang (floating point). Secara
+bawaan (default), hasilnya dicetak dengan ketelitian sekitar 12 digit.
+Pada baris perintah berikut, kita juga mempelajari cara merujuk ke hasil
+sebelumnya di dalam baris yang sama.
+</p>
+<pre class="prompt">&gt;1/3+1/7, fraction %
+</pre>
+<pre class="output">0.47619047619
+10/21
+</pre>
+<p class="comment">Perintah Euler dapat berupa ekspresi atau perintah primitif. Sebuah ekspresi
+terdiri dari operator dan fungsi. Jika perlu, ekspresi harus memuat tanda kurung untuk
+memaksakan urutan eksekusi yang benar. Jika ragu, menambahkan tanda kurung adalah ide
+yang bagus. Perhatikan bahwa EMT menampilkan pasangan kurung buka dan tutup saat baris
+perintah diedit.
+</p>
+<pre class="prompt">&gt;(cos(pi/4)+1)^3*(sin(pi/4)+1)^2
+</pre>
+<pre class="output">14.4978445072
+</pre>
+<p class="comment">Operator numerik pada Euler meliputi
+</p>
+<pre class="comment"> + tanda plus uner atau operator penjumlahan
+ - tanda minus uner atau operator pengurangan
+ *, /
+ . perkalian matriks
+ a^b perpangkatan untuk a positif atau b bilangan bulat (a**b juga berfungsi)
+ n! operator faktorial
+</pre><p class="comment">dan masih banyak lagi.
+</p>
+<p class="comment">Berikut adalah beberapa fungsi yang mungkin Anda perlukan. Masih banyak fungsi lainnya.
+</p>
+<pre class="comment"> sin,cos,tan,atan,asin,acos,rad,deg
+ log,exp,log10,sqrt,logbase
+ bin,logbin,logfac,mod,floor,ceil,round,abs,sign
+ conj,re,im,arg,conj,real,complex
+ beta,betai,gamma,complexgamma,ellrf,ellf,ellrd,elle
+ bitand,bitor,bitxor,bitnot
+</pre><p class="comment">Beberapa perintah memiliki nama alias, misalnya ln untuk log.
+</p>
+<pre class="prompt">&gt;ln(E^2), arctan(tan(0.5))
+</pre>
+<pre class="output">2
+0.5
+</pre>
+<pre class="prompt">&gt;sin(30Â°)
+</pre>
+<pre class="output">Variable Â not found!
+Error in degree
+Error in:
+sin(30Â°) ...
+        ^
+</pre>
+<p class="comment">Pastikan untuk menggunakan tanda kurung biasa (round brackets) setiap kali ada keraguan mengenai
+urutan eksekusi! Ekspresi berikut tidak sama dengan (2^3)^4, yang merupakan
+aturan bawaan untuk 2^3^4 di EMT (beberapa sistem numerik melakukannya dengan cara sebaliknya).
+</p>
+<pre class="prompt">&gt;2^3^4, (2^3)^4, 2^(3^4)
+</pre>
+<pre class="output">2.41785163923e+24
+4096
+2.41785163923e+24
+</pre>
+<h2 class="comment">Bilangan Real (Real Numbers)</h2>
+<p class="comment">Tipe data utama di Euler adalah bilangan real. Bilangan real
+direpresentasikan dalam format IEEE dengan ketelitian sekitar 16 digit desimal.
+</p>
+<pre class="prompt">&gt;longest 1/3
+</pre>
+<pre class="output">     0.3333333333333333 
+</pre>
+<p class="comment">Representasi biner internalnya memakan memori 8 byte.
+</p>
+<pre class="prompt">&gt;printdual(1/3)
+</pre>
+<pre class="output">1.0101010101010101010101010101010101010101010101010101*2^-2
+</pre>
+<pre class="prompt">&gt;printhex(1/3)
+</pre>
+<pre class="output">5.5555555555554*16^-1
+</pre>
+<h2 class="comment">String (Teks)</h2>
+<p class="comment">String di Euler didefinisikan menggunakan tanda kutip ganda "...".
+</p>
+<pre class="prompt">&gt;"A string can contain anything."
+</pre>
+<pre class="output">A string can contain anything.
+</pre>
+<p class="comment">String dapat digabungkan dengan | atau dengan +. Ini juga berlaku untuk angka,
+yang dalam hal ini akan otomatis diubah menjadi string.
+</p>
+<pre class="prompt">&gt;"The area of the circle with radius " + 2 + " cm is " + pi*4 + " cm^2."
+</pre>
+<pre class="output">The area of the circle with radius 2 cm is 12.5663706144 cm^2.
+</pre>
+<p class="comment">Fungsi print juga mengonversi angka menjadi string. Fungsi ini dapat menerima parameter
+jumlah digit dan jumlah tempat desimal (0 untuk keluaran rapat), serta opsional berupa
+satuan.
+</p>
+<pre class="prompt">&gt;"Golden Ratio : " + print((1+sqrt(5))/2,5,0)
+</pre>
+<pre class="output">Golden Ratio : 1.61803
+</pre>
+<p class="comment">Terdapat string khusus bernama none, yang tidak akan dicetak. String ini dikembalikan oleh beberapa
+fungsi ketika hasilnya tidak diperlukan. (Dikembalikan secara otomatis jika
+fungsi tidak memiliki pernyataan return.)
+</p>
+<pre class="prompt">&gt;none
+</pre>
+<p class="comment">Untuk mengubah string menjadi angka, cukup evaluasi string tersebut. Ini berlaku juga untuk
+ekspresi matematika (lihat di bawah).
+</p>
+<pre class="prompt">&gt;"1234.5"()
+</pre>
+<pre class="output">1234.5
+</pre>
+<p class="comment">Untuk mendefinisikan vektor string, gunakan notasi vektor [...].
+</p>
+<pre class="prompt">&gt;v:=["affe","charlie","bravo"]
+</pre>
+<pre class="output">affe
+charlie
+bravo
+</pre>
+<p class="comment">Vektor string kosong dilambangkan dengan [none]. Vektor string dapat
+digabungkan (concatenated).
+</p>
+<pre class="prompt">&gt;w:=[none]; w|v|v
+</pre>
+<pre class="output">affe
+charlie
+bravo
+affe
+charlie
+bravo
+</pre>
+<p class="comment">String dapat memuat karakter Unicode. Secara internal, string ini menggunakan
+kode UTF-8. Untuk membuat string tersebut, gunakan u"..." dan salah satu entitas
+HTML.
+</p>
+<p class="comment">String Unicode dapat digabungkan seperti string lainnya.
+</p>
+<pre class="prompt">&gt;u"&amp;alpha; = " + 45 + u"&amp;deg;" // pdfLaTeX mungkin gagal menampilkan secara benar
+</pre>
+<pre class="output">Î± = 45Â°
+</pre>
+<p class="comment">I
+</p>
+<p class="comment">Di dalam komentar, entitas yang sama seperti α, β dll. juga dapat digunakan. Ini bisa menjadi
+alternatif cepat selain LaTeX. (Detail lebih lanjut mengenai komentar ada di bawah).
+</p>
+<p class="comment">Terdapat beberapa fungsi untuk membuat atau menganalisis string Unicode. Fungsi
+strtochar() akan mengenali string Unicode dan menerjemahkannya dengan benar.
+</p>
+<pre class="prompt">&gt;v=strtochar(u"&amp;Auml; is a German letter")
+</pre>
+<pre class="output">[196,  32,  105,  115,  32,  97,  32,  71,  101,  114,  109,  97,  110,
+32,  108,  101,  116,  116,  101,  114]
+</pre>
+<p class="comment">Hasilnya adalah vektor kode angka Unicode. Fungsi kebalikannya adalah
+chartoutf().
+</p>
+<pre class="prompt">&gt;v[1]=strtochar(u"&amp;Uuml;")[1]; chartoutf(v)
+</pre>
+<pre class="output">Ãœ is a German letter
+</pre>
+<p class="comment">Fungsi utf() dapat menerjemahkan string yang berisi entitas di dalam suatu variabel menjadi
+string Unicode.
+</p>
+<pre class="prompt">&gt;s="We have &amp;alpha;=&amp;beta;."; utf(s) // pdfLaTeX mungkin gagal menampilkan secara benar
+</pre>
+<pre class="output">We have Î±=Î².
+</pre>
+<p class="comment">Entitas numerik juga dapat digunakan.
+</p>
+<pre class="prompt">&gt;u"&amp;#196;hnliches"
+</pre>
+<pre class="output">Ã„hnliches
+</pre>
+<h2 class="comment">Nilai Boolean (Boolean Values)</h2>
+<p class="comment">Nilai Boolean direpresentasikan dengan 1=benar (true) atau 0=salah (false) di Euler.
+String dapat dibandingkan, sama seperti angka.
+</p>
+<pre class="prompt">&gt;2&lt;1, "apel"&lt;"banana"
+</pre>
+<pre class="output">0
+1
+</pre>
+<p class="comment">"and" adalah operator "&amp;&amp;" dan "or" adalah operator "||", seperti pada bahasa
+C. (Kata "and" dan "or" hanya dapat digunakan dalam kondisi untuk "if".)
+</p>
+<pre class="prompt">&gt;2&lt;E &amp;&amp; E&lt;3
+</pre>
+<pre class="output">1
+</pre>
+<p class="comment">Operator Boolean mematuhi aturan bahasa matriks.
+</p>
+<pre class="prompt">&gt;(1:10)&gt;5, nonzeros(%)
+</pre>
+<pre class="output">[0,  0,  0,  0,  0,  1,  1,  1,  1,  1]
+[6,  7,  8,  9,  10]
+</pre>
+<p class="comment">Anda dapat menggunakan fungsi nonzeros() untuk mengekstrak elemen tertentu dari sebuah
+vektor. Pada contoh berikut, kita menggunakan kondisi isprime(n).
+</p>
+<pre class="prompt">&gt;N=2|3:2:99 // N berisi elemen 2 dan bilangan2 ganjil dari 3 s.d. 99
+</pre>
+<pre class="output">[2,  3,  5,  7,  9,  11,  13,  15,  17,  19,  21,  23,  25,  27,  29,
+31,  33,  35,  37,  39,  41,  43,  45,  47,  49,  51,  53,  55,  57,
+59,  61,  63,  65,  67,  69,  71,  73,  75,  77,  79,  81,  83,  85,
+87,  89,  91,  93,  95,  97,  99]
+</pre>
+<pre class="prompt">&gt;N[nonzeros(isprime(N))] //pilih anggota2 N yang prima
+</pre>
+<pre class="output">[2,  3,  5,  7,  11,  13,  17,  19,  23,  29,  31,  37,  41,  43,  47,
+53,  59,  61,  67,  71,  73,  79,  83,  89,  97]
+</pre>
+<h2 class="comment">Format Keluaran (Output Formats)</h2>
+<p class="comment">Format keluaran bawaan EMT mencetak 12 digit. Untuk memastikan kita
+melihat format bawaannya, kita atur ulang formatnya.
+</p>
+<pre class="prompt">&gt;defformat; pi
+</pre>
+<pre class="output">3.14159265359
+</pre>
+<p class="comment">Secara internal, EMT menggunakan standar IEEE untuk bilangan double dengan sekitar 16
+digit desimal. Untuk melihat jumlah digit lengkapnya, gunakan perintah
+"longestformat", atau gunakan operator "longest" untuk menampilkan hasil dalam
+format terpanjang.
+</p>
+<pre class="prompt">&gt;longest pi
+</pre>
+<pre class="output">      3.141592653589793 
+</pre>
+<p class="comment">Berikut adalah representasi heksadesimal internal dari sebuah bilangan double.
+</p>
+<pre class="prompt">&gt;printhex(pi)
+</pre>
+<pre class="output">3.243F6A8885A30*16^0
+</pre>
+<p class="comment">Format keluaran dapat diubah secara permanen dengan perintah format.
+</p>
+<pre class="prompt">&gt;format(12,5); 1/3, pi, sin(1)
+</pre>
+<pre class="output">    0.33333 
+    3.14159 
+    0.84147 
+</pre>
+<p class="comment">Format bawaannya adalah format(12).
+</p>
+<pre class="prompt">&gt;format(12); 1/3
+</pre>
+<pre class="output">     0.333333333333 
+</pre>
+<p class="comment">Fungsi seperti "shortestformat", "shortformat", "longformat" bekerja untuk vektor
+dengan cara berikut.
+</p>
+<pre class="prompt">&gt;shortestformat; random(3,8)
+</pre>
+<pre class="output">  0.66    0.2   0.89   0.28   0.53   0.31   0.44    0.3 
+  0.28   0.88   0.27    0.7   0.22   0.45   0.31   0.91 
+  0.19   0.46  0.095    0.6   0.43   0.73   0.47   0.32 
+</pre>
+<p class="comment">Format bawaan untuk skalar adalah format(12). Namun ini dapat diubah.
+</p>
+<pre class="prompt">&gt;setscalarformat(5); pi
+</pre>
+<pre class="output">3.1416
+</pre>
+<p class="comment">Fungsi "longestformat" juga mengatur format skalar.
+</p>
+<pre class="prompt">&gt;longestformat; pi
+</pre>
+<pre class="output">3.141592653589793
+</pre>
+<p class="comment">Sebagai referensi, berikut adalah daftar format keluaran yang paling penting.
+</p>
+<pre class="comment"> shortestformat shortformat longformat, longestformat
+ format(length,digits) goodformat(length)
+ fracformat(length)
+ defformat
+</pre><p class="comment">Ketelitian internal EMT adalah sekitar 16 tempat desimal, yang merupakan standar
+IEEE. Angka disimpan dalam format internal ini.
+</p>
+<p class="comment">Namun format keluaran EMT dapat diatur secara fleksibel.
+</p>
+<pre class="prompt">&gt;longestformat; pi,
+</pre>
+<pre class="output">3.141592653589793
+</pre>
+<pre class="prompt">&gt;format(10,5); pi
+</pre>
+<pre class="output">  3.14159 
+</pre>
+<p class="comment">Format bawaannya adalah defformat().
+</p>
+<pre class="prompt">&gt;defformat; // default
+</pre>
+<p class="comment">Terdapat operator singkat yang hanya mencetak satu nilai. Operator "longest"
+akan mencetak semua digit valid dari suatu angka.
+</p>
+<pre class="prompt">&gt;longest pi^2/2
+</pre>
+<pre class="output">      4.934802200544679 
+</pre>
+<p class="comment">Terdapat juga operator singkat untuk mencetak hasil dalam format pecahan. Kita
+sudah menggunakannya di atas.
+</p>
+<pre class="prompt">&gt;fraction 1+1/2+1/3+1/4
+</pre>
+<pre class="output">25/12
+</pre>
+<p class="comment">Karena format internal menggunakan cara biner untuk menyimpan angka, nilai 0.1
+tidak akan direpresentasikan secara eksak. Galatnya sedikit terakumulasi, seperti terlihat pada
+perhitungan berikut.
+</p>
+<pre class="prompt">&gt;longest 0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1-1
+</pre>
+<pre class="output"> -1.110223024625157e-16 
+</pre>
+<p class="comment">Namun dengan "longformat" bawaan, Anda tidak akan menyadari hal ini. Demi kemudahan,
+keluaran untuk angka yang sangat kecil dibulatkan menjadi 0.
+</p>
+<pre class="prompt">&gt;0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1-1
+</pre>
+<pre class="output">0
+</pre>
+<h1 class="comment"><a name="Ekspresi_(Expressions)">Ekspresi (Expressions)</a></h1>
+<p class="comment">String atau nama variabel dapat digunakan untuk menyimpan ekspresi matematika, yang dapat dievaluasi
+oleh EMT. Untuk melakukannya, gunakan tanda kurung setelah ekspresi. Jika Anda bermaksud menggunakan string
+sebagai ekspresi, ikuti kebiasaan untuk menamainya "fx" atau "fxy" dll. Ekspresi memiliki
+prioritas lebih tinggi daripada fungsi.
+</p>
+<p class="comment">Variabel global dapat digunakan dalam evaluasi.
+</p>
+<pre class="prompt">&gt;r:=2; fx:="pi*r^2"; longest fx()
+</pre>
+<pre class="output">      12.56637061435917 
+</pre>
+<p class="comment">Parameter ditetapkan untuk x, y, dan z sesuai urutan tersebut. Parameter tambahan
+dapat ditambahkan menggunakan parameter bertanda (assigned parameters).
+</p>
+<pre class="prompt">&gt;fx:="a*sin(x)^2"; fx(5,a=-1)
+</pre>
+<pre class="output">-0.919535764538
+</pre>
+<p class="comment">Perhatikan bahwa ekspresi akan selalu menggunakan variabel global, meskipun ada
+variabel di dalam fungsi dengan nama yang sama. (Jika tidak, evaluasi
+ekspresi dalam fungsi dapat menghasilkan keluaran yang sangat membingungkan bagi pengguna yang
+memanggil fungsi tersebut.)
+</p>
+<pre class="prompt">&gt;at:=4; function f(expr,x,at) := expr(x); ...
+ f("at*x^2",3,5) // computes 4*3^2 not 5*3^2
+</pre>
+<pre class="output">36
+</pre>
+<p class="comment">Jika Anda ingin menggunakan nilai lain untuk "at" selain nilai globalnya, Anda perlu
+menambahkan "at=value".
+</p>
+<pre class="prompt">&gt;at:=4; function f(expr,x,a) := expr(x,at=a); ...
+ f("at*x^2",3,5)
+</pre>
+<pre class="output">45
+</pre>
+<p class="comment">Sebagai referensi, perlu dicatat bahwa kumpulan panggilan (call collections, dibahas di bagian lain) dapat
+memuat ekspresi. Jadi kita dapat membuat contoh di atas sebagai berikut.
+</p>
+<pre class="prompt">&gt;at:=4; function f(expr,x) := expr(x); ...
+ f({{"at*x^2",at=5}},3)
+</pre>
+<pre class="output">45
+</pre>
+<p class="comment">Ekspresi dalam x sering digunakan persis seperti fungsi.
+<br />Perhatikan bahwa mendefinisikan fungsi dengan nama yang sama seperti ekspresi simbolik global
+akan menghapus variabel tersebut untuk menghindari kebingungan antara ekspresi
+simbolik dan fungsi.
+</p>
+<pre class="prompt">&gt;f &amp;= 5*x;
+&gt;function f(x) := 6*x;
+&gt;f(2)
+</pre>
+<pre class="output">12
+</pre>
+<p class="comment">Berdasarkan kesepakatan, ekspresi simbolik atau numerik sebaiknya dinamai fx,
+fxy dll. Skema penamaan ini sebaiknya tidak digunakan untuk fungsi.
+</p>
+<pre class="prompt">&gt;fx &amp;= diff(x^x,x); $&amp;fx
+</pre>
+<p class="comment">Bentuk khusus dari sebuah ekspresi memungkinkan variabel apa saja menjadi parameter tak bernama
+dalam evaluasi ekspresi, tidak hanya "x", "y" dll. Untuk ini, awali
+ekspresi dengan "@(variables) ...".
+</p>
+<pre class="prompt">&gt;"@(a,b) a^2+b^2", %(4,5)
+</pre>
+<pre class="output">@(a,b) a^2+b^2
+41
+</pre>
+<p class="comment">Hal ini memungkinkan manipulasi ekspresi dalam variabel lain untuk fungsi-fungsi EMT
+yang memerlukan ekspresi dalam "x".
+</p>
+<p class="comment">Cara paling dasar untuk mendefinisikan fungsi sederhana adalah menyimpan rumusnya
+dalam ekspresi simbolik atau numerik. Jika variabel utamanya adalah x,
+ekspresi tersebut dapat dievaluasi layaknya sebuah fungsi.
+</p>
+<p class="comment">Seperti yang Anda lihat pada contoh berikut, variabel global terbaca selama
+evaluasi.
+</p>
+<pre class="prompt">&gt;fx &amp;= x^3-a*x;  ...
+ a=1.2; fx(0.5)
+</pre>
+<pre class="output">-0.475
+</pre>
+<p class="comment">Semua variabel lain dalam ekspresi dapat ditentukan saat evaluasi
+menggunakan parameter bertanda (assigned parameter).
+</p>
+<pre class="prompt">&gt;fx(0.5,a=1.1)
+</pre>
+<pre class="output">-0.425
+</pre>
+<p class="comment">Sebuah ekspresi tidak harus bersifat simbolik. Hal ini diperlukan jika ekspresi
+memuat fungsi yang hanya dikenali di kernel numerik, bukan di
+Maxima.
+</p>
+<h1 class="comment"><a name="Matematika_Simbolik_(Symbolic_Mathematics)">Matematika Simbolik (Symbolic Mathematics)</a></h1>
+<p class="comment">EMT melakukan matematika simbolik dengan bantuan Maxima. Untuk detailnya, mulailah dengan
+tutorial berikut, atau telusuri referensi Maxima. Pengguna mahir Maxima
+perlu memperhatikan bahwa ada perbedaan sintaks antara sintaks asli
+Maxima dengan sintaks bawaan ekspresi simbolik di EMT.
+</p>
+<p class="comment">Matematika simbolik terintegrasi secara mulus ke dalam Euler menggunakan tanda &amp;. Setiap ekspresi
+yang diawali dengan &amp; adalah ekspresi simbolik. Ekspresi ini dievaluasi dan dicetak oleh
+Maxima.
+</p>
+<p class="comment">Pertama-tama, Maxima memiliki aritmetika "tak terbatas" yang dapat menangani
+bilangan yang sangat besar.
+</p>
+<pre class="prompt">&gt;$&amp;44!
+</pre>
+<p class="comment">Dengan cara ini, Anda dapat menghitung hasil bilangan besar secara eksak. Mari kita hitung
+</p>
+<pre class="prompt">&gt;$&amp; 44!/(34!*10!) // nilai C(44,10)
+</pre>
+<p class="comment">Tentu saja, Maxima memiliki fungsi yang lebih efisien untuk ini (begitu pula
+bagian numerik dari EMT).
+</p>
+<pre class="prompt">&gt;$binomial(44,10) //menghitung C(44,10) menggunakan fungsi binomial()
+</pre>
+<p class="comment">Untuk mempelajari lebih lanjut tentang fungsi tertentu, klik ganda pada fungsi tersebut. Misalnya, coba klik ganda
+pada "&amp;binomial" di baris perintah sebelumnya. Ini akan membuka dokumentasi Maxima seperti
+yang disediakan oleh pembuat program tersebut.
+</p>
+<p class="comment">Anda akan mengetahui bahwa bentuk berikut juga berfungsi.
+</p>
+<pre class="prompt">&gt;$binomial(x,3) // C(x,3)
+</pre>
+<p class="comment">Jika Anda ingin mengganti x dengan nilai tertentu, gunakan "with".
+</p>
+<pre class="prompt">&gt;$&amp;binomial(x,3) with x=10 // substitusi x=10 ke C(x,3)
+</pre>
+<p class="comment">Dengan begitu Anda dapat menggunakan solusi dari satu persamaan ke dalam persamaan lainnya.
+</p>
+<p class="comment">Ekspresi simbolik dicetak oleh Maxima dalam bentuk 2D. Alasannya adalah adanya tanda
+simbolik khusus di dalam string.
+</p>
+<p class="comment">Seperti yang telah Anda lihat pada contoh sebelumnya dan berikut ini, jika LaTeX terpasang di komputer Anda,
+Anda dapat mencetak ekspresi simbolik dengan LaTeX. Jika tidak, perintah berikut akan
+memunculkan pesan galat (error).
+</p>
+<p class="comment">Untuk mencetak ekspresi simbolik dengan LaTeX, gunakan $ di depan &amp; (atau Anda dapat menghilangkan &amp;)
+sebelum perintah. Jangan jalankan perintah Maxima dengan $ jika Anda tidak memiliki LaTeX
+yang terpasang.
+</p>
+<pre class="prompt">&gt;$(3+x)/(x^2+1)
+</pre>
+<p class="comment">Ekspresi simbolik diuraikan (parsed) oleh Euler. Jika Anda memerlukan sintaks rumit dalam satu
+ekspresi, Anda dapat mengapit ekspresi dengan "...". Menggunakan lebih dari satu
+ekspresi sederhana dimungkinkan, namun sangat tidak disarankan.
+</p>
+<pre class="prompt">&gt;&amp;"v := 5; v^2"
+</pre>
+<pre class="output">
+                                  25
+
+</pre>
+<p class="comment">Sebagai pelengkap, kami catat bahwa ekspresi simbolik dapat digunakan di dalam
+program, namun perlu diapit tanda kutip. Selain itu, jauh lebih
+efektif memanggil Maxima pada waktu kompilasi (compile time) jika memungkinkan.
+</p>
+<pre class="prompt">&gt;$&amp;expand((1+x)^4), $&amp;factor(diff(%,x)) // diff: turunan, factor: faktor
+</pre>
+<p class="comment">Sekali lagi, % merujuk pada hasil perhitungan sebelumnya.
+</p>
+<p class="comment">Untuk mempermudah, kita simpan solusinya ke dalam variabel simbolik.
+Variabel simbolik didefinisikan dengan "&amp;=".
+</p>
+<pre class="prompt">&gt;fx &amp;= (x+1)/(x^4+1); $&amp;fx
+</pre>
+<p class="comment">Ekspresi simbolik dapat digunakan di dalam ekspresi simbolik lainnya.
+</p>
+<pre class="prompt">&gt;$&amp;factor(diff(fx,x))
+</pre>
+<p class="comment">Masukan langsung perintah Maxima juga tersedia. Awali baris perintah
+dengan "::". Sintaks Maxima disesuaikan dengan sintaks EMT (disebut
+"mode kompatibilitas").
+</p>
+<pre class="prompt">&gt;&amp;factor(20!)
+</pre>
+<pre class="output">
+                         2432902008176640000
+
+</pre>
+<pre class="prompt">&gt;::: factor(10!)
+</pre>
+<pre class="output">
+                               8  4  2
+                              2  3  5  7
+
+</pre>
+<pre class="prompt">&gt;:: factor(20!)
+</pre>
+<pre class="output">
+                        18  8  4  2
+                       2   3  5  7  11 13 17 19
+
+</pre>
+<p class="comment">Jika Anda mahir menggunakan Maxima, Anda mungkin ingin memakai sintaks asli
+Maxima. Anda dapat melakukannya dengan ":::".
+</p>
+<pre class="prompt">&gt;::: av:g$ av^2;
+</pre>
+<pre class="output">
+                                   2
+                                  g
+
+</pre>
+<pre class="prompt">&gt;fx &amp;= x^3*exp(x), $fx
+</pre>
+<pre class="output">
+                                 3  x
+                                x  E
+
+</pre>
+<p class="comment">Variabel semacam ini dapat digunakan dalam ekspresi simbolik lain. Perhatikan bahwa pada
+perintah berikut, ruas kanan dari &amp;= dievaluasi sebelum
+ditetapkan ke Fx.
+</p>
+<pre class="prompt">&gt;&amp;(fx with x=5), $%, &amp;float(%)
+</pre>
+<pre class="output">
+                                     5
+                                125 E
+
+
+                          18551.64488782208
+
+</pre>
+<pre class="prompt">&gt;fx(5)
+</pre>
+<pre class="output">18551.6448878
+</pre>
+<p class="comment">Untuk mengevaluasi ekspresi dengan nilai variabel tertentu,
+Anda dapat menggunakan operator "with".
+</p>
+<p class="comment">Baris perintah berikut juga menunjukkan bahwa Maxima dapat mengevaluasi
+ekspresi secara numerik menggunakan float().
+</p>
+<pre class="prompt">&gt;&amp;(fx with x=10)-(fx with x=5), &amp;float(%)
+</pre>
+<pre class="output">
+                                10        5
+                          1000 E   - 125 E
+
+
+                         2.20079141499189e+7
+
+</pre>
+<pre class="prompt">&gt;$factor(diff(fx,x,2))
+</pre>
+<p class="comment">Untuk mendapatkan kode LaTeX dari suatu ekspresi, Anda dapat menggunakan perintah tex.
+</p>
+<pre class="prompt">&gt;tex(fx)
+</pre>
+<pre class="output">x^3\,e^{x}
+</pre>
+<p class="comment">Ekspresi simbolik dapat dievaluasi persis seperti ekspresi numerik.
+</p>
+<pre class="prompt">&gt;fx(0.5)
+</pre>
+<pre class="output">0.206090158838
+</pre>
+<p class="comment">Di dalam ekspresi simbolik, cara ini tidak berfungsi karena Maxima tidak
+mendukungnya. Sebagai gantinya, gunakan sintaks "with" (bentuk yang lebih rapi dari perintah at(...) milik
+Maxima).
+</p>
+<pre class="prompt">&gt;$&amp;fx with x=1/2
+</pre>
+<p class="comment">Penetapan nilainya juga dapat bersifat simbolik.
+</p>
+<pre class="prompt">&gt;$&amp;fx with x=1+t
+</pre>
+<p class="comment">Perintah solve menyelesaikan ekspresi simbolik untuk suatu variabel di Maxima.
+Hasilnya berupa vektor solusi.
+</p>
+<pre class="prompt">&gt;$&amp;solve(x^2+x=4,x)
+</pre>
+<p class="comment">Bandingkan dengan perintah numerik "solve" di Euler, yang memerlukan nilai
+awal, dan secara opsional nilai target.
+</p>
+<pre class="prompt">&gt;solve("x^2+x",1,y=4)
+</pre>
+<pre class="output">1.56155281281
+</pre>
+<p class="comment">Nilai numerik dari solusi simbolik dapat dihitung dengan mengevaluasi
+hasil simbolik tersebut. Euler akan membaca penetapan x= dan seterusnya. Jika Anda
+tidak memerlukan hasil numerik untuk perhitungan lebih lanjut, Anda juga dapat membiarkan
+Maxima mencari nilai numeriknya.
+</p>
+<pre class="prompt">&gt;sol &amp;= solve(x^2+2*x=4,x); $&amp;sol, sol(), $&amp;float(sol)
+</pre>
+<pre class="output">[-3.23607,  1.23607]
+</pre>
+<p class="comment">Untuk mendapatkan solusi simbolik tertentu, kita dapat menggunakan "with" dan indeks.
+</p>
+<pre class="prompt">&gt;$&amp;solve(x^2+x=1,x), x2 &amp;= x with %[2]; $&amp;x2
+</pre>
+<p class="comment">Untuk menyelesaikan sistem persamaan, gunakan vektor persamaan. Hasilnya adalah
+vektor solusi.
+</p>
+<pre class="prompt">&gt;sol &amp;= solve([x+y=3,x^2+y^2=5],[x,y]); $&amp;sol, $&amp;x*y with sol[1]
+</pre>
+<p class="comment">Ekspresi simbolik dapat memiliki penanda (flags), yang menunjukkan perlakuan khusus di
+Maxima. Beberapa flag dapat digunakan sebagai perintah juga, sementara yang lain tidak. Flag
+ditambahkan dengan "|" (bentuk yang lebih rapi dari "ev(...,flags)")
+</p>
+<pre class="prompt">&gt;$&amp; diff((x^3-1)/(x+1),x) //turunan bentuk pecahan
+&gt;$&amp; diff((x^3-1)/(x+1),x) | ratsimp //menyederhanakan pecahan
+&gt;$&amp;factor(%)
+</pre>
+<h1 class="comment"><a name="Fungsi_(Functions)">Fungsi (Functions)</a></h1>
+<p class="comment">Di EMT, fungsi adalah program yang didefinisikan dengan perintah "function". Fungsi dapat berupa
+fungsi satu baris atau fungsi multi-baris.
+<br />Fungsi satu baris dapat bersifat numerik atau simbolik. Fungsi satu baris numerik
+didefinisikan dengan ":=".
+</p>
+<pre class="prompt">&gt;function f(x) := x*sqrt(x^2+1)
+</pre>
+<p class="comment">Sebagai gambaran umum, kami tampilkan semua kemungkinan definisi untuk fungsi satu baris. Sebuah
+fungsi dapat dievaluasi persis seperti fungsi bawaan Euler mana pun.
+</p>
+<pre class="prompt">&gt;f(2)
+</pre>
+<pre class="output">4.472135955
+</pre>
+<p class="comment">Fungsi ini juga akan bekerja untuk vektor, mematuhi bahasa matriks
+Euler, karena ekspresi yang digunakan dalam fungsi sudah berbentuk vektor.
+</p>
+<pre class="prompt">&gt;f(0:0.1:1)
+</pre>
+<pre class="output">[0,  0.100499,  0.203961,  0.313209,  0.430813,  0.559017,  0.699714,
+0.854459,  1.0245,  1.21083,  1.41421]
+</pre>
+<p class="comment">Fungsi dapat diplot (digambar grafiknya). Alih-alih ekspresi, kita hanya perlu memberikan
+nama fungsinya.
+</p>
+<p class="comment">Berbeda dengan ekspresi simbolik atau numerik, nama fungsi harus
+diberikan dalam bentuk string.
+</p>
+<pre class="prompt">&gt;solve("f",1,y=1)
+</pre>
+<pre class="output">0.786151377757
+</pre>
+<p class="comment">Secara bawaan, jika Anda perlu menimpa fungsi bawaan, Anda harus menambahkan
+kata kunci "overwrite". Menimpa fungsi bawaan cukup berisiko dan dapat
+menyebabkan masalah bagi fungsi lain yang bergantung padanya.
+</p>
+<p class="comment">Anda tetap dapat memanggil fungsi bawaan tersebut sebagai "_...", jika fungsi itu ada di
+inti (core) Euler.
+</p>
+<pre class="prompt">&gt;function overwrite sin (x) := _sin(xÂ°) // redine sine in degrees
+&gt;sin(45)
+</pre>
+<pre class="output">Variable xÂ not found!
+Use global or local variables defined in function sin.
+Error in degree
+Try "trace errors" to inspect local variables after errors.
+sin:
+    useglobal; return _sin(xÂ°)  
+Error in:
+sin(45) ...
+       ^
+</pre>
+<p class="comment">Sebaiknya kita hapus definisi ulang dari sin ini.
+</p>
+<pre class="prompt">&gt;forget sin; sin(pi/4)
+</pre>
+<pre class="output">0.707106781187
+</pre>
+<h2 class="comment">Parameter Bawaan (Default Parameters)</h2>
+<p class="comment">Fungsi numerik dapat memiliki parameter bawaan.
+</p>
+<pre class="prompt">&gt;function f(x,a=1) := a*x^2
+</pre>
+<p class="comment">Menghilangkan parameter ini saat pemanggilan akan menggunakan nilai bawaannya.
+</p>
+<pre class="prompt">&gt;f(4)
+</pre>
+<pre class="output">16
+</pre>
+<p class="comment">Menetapkan nilainya akan menimpa nilai bawaan tersebut.
+</p>
+<pre class="prompt">&gt;f(4,5)
+</pre>
+<pre class="output">80
+</pre>
+<p class="comment">Parameter bertanda (assigned parameter) juga menimpanya. Cara ini digunakan oleh banyak fungsi Euler
+seperti plot2d, plot3d.
+</p>
+<pre class="prompt">&gt;f(4,a=1)
+</pre>
+<pre class="output">16
+</pre>
+<p class="comment">Jika suatu variabel bukan parameter, variabel tersebut harus bersifat global. Fungsi satu baris dapat
+membaca variabel global.
+</p>
+<pre class="prompt">&gt;function f(x) := a*x^2
+&gt;a=6; f(2)
+</pre>
+<pre class="output">24
+</pre>
+<p class="comment">Namun parameter bertanda akan menimpa nilai global tersebut.
+</p>
+<p class="comment">Jika argumen tidak ada dalam daftar parameter yang telah ditentukan sebelumnya, argumen tersebut harus
+dideklarasikan dengan ":="!
+</p>
+<pre class="prompt">&gt;f(2,a:=5)
+</pre>
+<pre class="output">20
+</pre>
+<p class="comment">Fungsi simbolik didefinisikan dengan "&amp;=". Fungsi ini didefinisikan di Euler dan
+Maxima, serta bekerja di kedua lingkungan tersebut. Ekspresi pendefinisiannya dijalankan melalui
+Maxima sebelum pendefinisian.
+</p>
+<pre class="prompt">&gt;function g(x) &amp;= x^3-x*exp(-x); $&amp;g(x)
+</pre>
+<p class="comment">Fungsi simbolik dapat digunakan dalam ekspresi simbolik.
+</p>
+<pre class="prompt">&gt;$&amp;diff(g(x),x), $&amp;% with x=4/3
+</pre>
+<p class="comment">Fungsi simbolik juga dapat digunakan dalam ekspresi numerik. Tentu saja, ini hanya
+berfungsi jika EMT dapat menafsirkan semua bagian di dalam fungsi tersebut.
+</p>
+<pre class="prompt">&gt;g(5+g(1))
+</pre>
+<pre class="output">178.635099908
+</pre>
+<p class="comment">Fungsi simbolik dapat digunakan untuk mendefinisikan fungsi atau ekspresi simbolik lainnya.
+</p>
+<pre class="prompt">&gt;function G(x) &amp;= factor(integrate(g(x),x)); $&amp;G(c) // integrate: mengintegralkan
+</pre>
+<pre class="prompt">&gt;solve(&amp;g(x),0.5)
+</pre>
+<pre class="output">0.703467422498
+</pre>
+<p class="comment">Perintah berikut juga berfungsi, karena Euler menggunakan ekspresi simbolik di dalam
+fungsi g jika tidak menemukan variabel simbolik g, dan apabila terdapat
+fungsi simbolik g.
+</p>
+<pre class="prompt">&gt;solve(&amp;g,0.5)
+</pre>
+<pre class="output">0.703467422498
+</pre>
+<pre class="prompt">&gt;function P(x,n) &amp;= (2*x-1)^n; $&amp;P(x,n)
+&gt;function Q(x,n) &amp;= (x+2)^n; $&amp;Q(x,n)
+&gt;$&amp;P(x,4), $&amp;expand(%)
+&gt;P(3,4)
+</pre>
+<pre class="output">625
+</pre>
+<pre class="prompt">&gt;$&amp;P(x,4)+ Q(x,3), $&amp;expand(%)
+&gt;$&amp;P(x,4)-Q(x,3), $&amp;expand(%), $&amp;factor(%)
+&gt;$&amp;P(x,4)*Q(x,3), $&amp;expand(%), $&amp;factor(%)
+&gt;$&amp;P(x,4)/Q(x,1), $&amp;expand(%), $&amp;factor(%)
+&gt;function f(x) &amp;= x^3-x; $&amp;f(x)
+</pre>
+<p class="comment">Dengan &amp;= fungsi bersifat simbolik, dan dapat digunakan dalam ekspresi
+simbolik lainnya.
+</p>
+<pre class="prompt">&gt;$&amp;integrate(f(x),x)
+</pre>
+<p class="comment">Dengan := fungsi bersifat numerik. Contoh yang baik adalah integral tentu seperti
+</p>
+<p class="comment">yang tidak dapat dievaluasi secara simbolik.
+</p>
+<p class="comment">Jika kita mendefinisikan ulang fungsi dengan kata kunci "map", fungsi tersebut dapat digunakan untuk vektor
+x. Secara internal, fungsi dipanggil satu kali untuk semua nilai x, dan
+hasilnya disimpan dalam sebuah vektor.
+</p>
+<pre class="prompt">&gt;function map f(x) := integrate("x^x",1,x)
+&gt;f(0:0.5:2)
+</pre>
+<pre class="output">[-0.783431,  -0.410816,  0,  0.676863,  2.05045]
+</pre>
+<p class="comment">Fungsi dapat memiliki nilai bawaan untuk parameternya.
+</p>
+<pre class="prompt">&gt;function mylog (x,base=10) := ln(x)/ln(base);
+</pre>
+<p class="comment">Sekarang fungsi dapat dipanggil dengan atau tanpa parameter "base".
+</p>
+<pre class="prompt">&gt;mylog(100), mylog(2^6.7,2)
+</pre>
+<pre class="output">2
+6.7
+</pre>
+<p class="comment">Selain itu, parameter bertanda juga dapat digunakan.
+</p>
+<pre class="prompt">&gt;mylog(E^2,base=E)
+</pre>
+<pre class="output">2
+</pre>
+<p class="comment">Sering kali kita ingin menggunakan fungsi untuk vektor di satu tempat, dan untuk elemen
+individual di tempat lain. Hal ini dimungkinkan dengan parameter vektor.
+</p>
+<pre class="prompt">&gt;function f([a,b]) &amp;= a^2+b^2-a*b+b; $&amp;f(a,b), $&amp;f(x,y)
+</pre>
+<p class="comment">Fungsi simbolik semacam ini dapat digunakan untuk variabel simbolik.
+</p>
+<p class="comment">Namun fungsi ini juga dapat digunakan untuk vektor numerik.
+</p>
+<pre class="prompt">&gt;v=[3,4]; f(v)
+</pre>
+<pre class="output">17
+</pre>
+<p class="comment">Terdapat juga fungsi simbolik murni, yang tidak dapat digunakan secara numerik.
+</p>
+<pre class="prompt">&gt;function lapl(expr,x,y) &amp;&amp;= diff(expr,x,2)+diff(expr,y,2)//turunan parsial kedua
+</pre>
+<pre class="output">
+                 diff(expr, y, 2) + diff(expr, x, 2)
+
+</pre>
+<pre class="prompt">&gt;$&amp;realpart((x+I*y)^4), $&amp;lapl(%,x,y)
+</pre>
+<p class="comment">Namun tentu saja, fungsi tersebut dapat digunakan dalam ekspresi simbolik atau dalam pendefinisian
+fungsi simbolik.
+</p>
+<pre class="prompt">&gt;function f(x,y) &amp;= factor(lapl((x+y^2)^5,x,y)); $&amp;f(x,y)
+</pre>
+<p class="comment">Sebagai ringkasan:
+</p>
+<ul class="comment">
+<li>
+&amp;= mendefinisikan fungsi simbolik,
+</li>
+<li>
+:= mendefinisikan fungsi numerik,
+</li>
+<li>
+&amp;&amp;= mendefinisikan fungsi simbolik murni.
+</li>
+</ul>
+<h1 class="comment"><a name="Menyelesaikan_Ekspresi_(Solving_Expressions)">Menyelesaikan Ekspresi (Solving Expressions)</a></h1>
+<p class="comment">Ekspresi dapat diselesaikan secara numerik maupun simbolik.
+</p>
+<p class="comment">Untuk menyelesaikan ekspresi sederhana satu variabel, kita dapat menggunakan fungsi
+solve(). Fungsi ini memerlukan nilai awal untuk memulai pencarian. Secara internal,
+solve() menggunakan metode sekan (secant method).
+</p>
+<pre class="prompt">&gt;solve("x^2-2",1)
+</pre>
+<pre class="output">1.41421356237
+</pre>
+<p class="comment">Cara ini juga berlaku untuk ekspresi simbolik. Perhatikan fungsi berikut.
+</p>
+<pre class="prompt">&gt;$&amp;solve(x^2=2,x)
+&gt;$&amp;solve(x^2-2,x)
+&gt;$&amp;solve(a*x^2+b*x+c=0,x)
+&gt;$&amp;solve([a*x+b*y=c,d*x+e*y=f],[x,y])
+</pre>
+<pre class="prompt">&gt;px &amp;= 4*x^8+x^7-x^4-x; $&amp;px
+</pre>
+<p class="comment">Sekarang kita mencari titik di mana polinomial tersebut bernilai 2. Pada solve(), nilai target
+bawaan y=0 dapat diubah dengan variabel bertanda.
+<br />Kita gunakan y=2 dan periksa dengan mengevaluasi polinomial pada hasil sebelumnya.
+</p>
+<pre class="prompt">&gt;solve(px,1,y=2), px(%)
+</pre>
+<pre class="output">0.966715594851
+2
+</pre>
+<p class="comment">Menyelesaikan ekspresi simbolik dalam bentuk simbolik mengembalikan daftar solusi.
+Kita menggunakan penyelesai simbolik solve() yang disediakan oleh Maxima.
+</p>
+<pre class="prompt">&gt;sol &amp;= solve(x^2-x-1,x); $&amp;sol
+</pre>
+<p class="comment">Cara termudah untuk mendapatkan nilai numeriknya adalah dengan mengevaluasi solusi
+secara numerik layaknya sebuah ekspresi.
+</p>
+<pre class="prompt">&gt;longest sol()
+</pre>
+<pre class="output">    -0.6180339887498949       1.618033988749895 
+</pre>
+<p class="comment">Untuk menggunakan solusi tersebut secara simbolik dalam ekspresi lain, cara termudah adalah
+menggunakan "with".
+</p>
+<pre class="prompt">&gt;$&amp;x^2 with sol[1], $&amp;expand(x^2-x-1 with sol[2])
+</pre>
+<p class="comment">Menyelesaikan sistem persamaan secara simbolik dapat dilakukan dengan vektor
+persamaan dan penyelesai simbolik solve(). Jawabannya berupa daftar dari daftar
+persamaan.
+</p>
+<pre class="prompt">&gt;$&amp;solve([x+y=2,x^3+2*y+x=4],[x,y])
+</pre>
+<p class="comment">Fungsi f() dapat membaca variabel global. Namun sering kali kita ingin menggunakan
+parameter lokal.
+</p>
+<p class="comment">dengan a=3.
+</p>
+<pre class="prompt">&gt;function f(x,a) := x^a-a^x;
+</pre>
+<p class="comment">Salah satu cara untuk meneruskan parameter tambahan ke f() adalah menggunakan daftar (list) yang berisi
+nama fungsi dan parameternya (cara lainnya adalah parameter titik koma).
+</p>
+<pre class="prompt">&gt;solve({{"f",3}},2,y=0.1)
+</pre>
+<pre class="output">2.54116291558
+</pre>
+<p class="comment">Cara ini juga berlaku untuk ekspresi. Namun, elemen daftar bernama harus
+digunakan. (Selengkapnya tentang daftar ada di tutorial mengenai sintaks EMT).
+</p>
+<pre class="prompt">&gt;solve({{"x^a-a^x",a=3}},2,y=0.1)
+</pre>
+<pre class="output">2.54116291558
+</pre>
+<h1 class="comment"><a name="Menyelesaikan_Pertidaksamaan">Menyelesaikan Pertidaksamaan</a></h1>
+<p class="comment">Untuk menyelesaikan pertidaksamaan, EMT tidak akan dapat melakukannya,
+melainkan dengan bantuan Maxima, artinya secara eksak (simbolik).
+Perintah Maxima yang digunakan adalah fourier_elim(), yang harus
+dipanggil dengan perintah "load(fourier_elim)" terlebih dahulu.
+</p>
+<pre class="prompt">&gt;&amp;load(fourier_elim)
+</pre>
+<pre class="output">
+        C:/Program Files/Euler x64/maxima/share/maxima/5.35.1/share/f\
+ourier_elim/fourier_elim.lisp
+
+</pre>
+<pre class="prompt">&gt;$&amp;fourier_elim([x^2 - 1&gt;0],[x]) // x^2-1 &gt; 0
+&gt;$&amp;fourier_elim([x^2 - 1&lt;0],[x]) // x^2-1 &lt; 0
+&gt;$&amp;fourier_elim([x^2 - 1 # 0],[x]) // x^-1 &lt;&gt; 0
+&gt;$&amp;fourier_elim([x # 6],[x])
+&gt;$&amp;fourier_elim([x &lt; 1, x &gt; 1],[x]) // tidak memiliki penyelesaian
+&gt;$&amp;fourier_elim([minf &lt; x, x &lt; inf],[x]) // solusinya R
+&gt;$&amp;fourier_elim([x^3 - 1 &gt; 0],[x])
+&gt;$&amp;fourier_elim([cos(x) &lt; 1/2],[x]) // ??? gagal
+</pre>
+<pre class="prompt">&gt;$&amp;fourier_elim([y-x &lt; 5, x - y &lt; 7, 10 &lt; y],[x,y]) // sistem pertidaksamaan
+&gt;$&amp;fourier_elim([y-x &lt; 5, x - y &lt; 7, 10 &lt; y],[y,x])
+&gt;$&amp;fourier_elim((x + y &lt; 5) and (x - y &gt;8),[x,y])
+&gt;$&amp;fourier_elim(((x + y &lt; 5) and x &lt; 1) or  (x - y &gt;8),[x,y])
+&gt;&amp;fourier_elim([max(x,y) &gt; 6, x # 8, abs(y-1) &gt; 12],[x,y])
+</pre>
+<pre class="output">
+        [6 &lt; x, x &lt; 8, y &lt; - 11] or [8 &lt; x, y &lt; - 11]
+ or [x &lt; 8, 13 &lt; y] or [x = y, 13 &lt; y] or [8 &lt; x, x &lt; y, 13 &lt; y]
+ or [y &lt; x, 13 &lt; y]
+
+</pre>
+<pre class="prompt">&gt;$&amp;fourier_elim([(x+6)/(x-9) &lt;= 6],[x])
+</pre>
+<h1 class="comment"><a name="Bahasa_Matriks_(The_Matrix_Language)">Bahasa Matriks (The Matrix Language)</a></h1>
+<p class="comment">Dokumentasi inti EMT memuat pembahasan mendetail mengenai
+bahasa matriks dari Euler.
+</p>
+<p class="comment">Vektor dan matriks dimasukkan menggunakan tanda kurung siku, elemen dipisahkan dengan
+koma, dan baris dipisahkan dengan titik koma.
+</p>
+<pre class="prompt">&gt;A=[1,2;3,4]
+</pre>
+<pre class="output">            1             2 
+            3             4 
+</pre>
+<p class="comment">Perkalian matriks dilambangkan dengan tanda titik.
+</p>
+<pre class="prompt">&gt;b=[3;4]
+</pre>
+<pre class="output">            3 
+            4 
+</pre>
+<pre class="prompt">&gt;b' // transpose b
+</pre>
+<pre class="output">[3,  4]
+</pre>
+<pre class="prompt">&gt;inv(A) //inverse A
+</pre>
+<pre class="output">           -2             1 
+          1.5          -0.5 
+</pre>
+<pre class="prompt">&gt;A.b //perkalian matriks
+</pre>
+<pre class="output">           11 
+           25 
+</pre>
+<pre class="prompt">&gt;A.inv(A)
+</pre>
+<pre class="output">            1             0 
+            0             1 
+</pre>
+<p class="comment">Poin utama dari bahasa matriks adalah semua fungsi dan operator bekerja
+elemen demi elemen.
+</p>
+<pre class="prompt">&gt;A.A
+</pre>
+<pre class="output">            7            10 
+           15            22 
+</pre>
+<pre class="prompt">&gt;A^2 //perpangkatan elemen2 A
+</pre>
+<pre class="output">            1             4 
+            9            16 
+</pre>
+<pre class="prompt">&gt;A.A.A
+</pre>
+<pre class="output">           37            54 
+           81           118 
+</pre>
+<pre class="prompt">&gt;power(A,3) //perpangkatan matriks
+</pre>
+<pre class="output">           37            54 
+           81           118 
+</pre>
+<pre class="prompt">&gt;A/A //pembagian elemen-elemen matriks yang seletak
+</pre>
+<pre class="output">            1             1 
+            1             1 
+</pre>
+<pre class="prompt">&gt;A/b //pembagian elemen2 A oleh elemen2 b kolom demi kolom (karena b vektor kolom)
+</pre>
+<pre class="output">     0.333333      0.666667 
+         0.75             1 
+</pre>
+<pre class="prompt">&gt;A\b // hasilkali invers A dan b, A^(-1)b 
+</pre>
+<pre class="output">           -2 
+          2.5 
+</pre>
+<pre class="prompt">&gt;inv(A).b
+</pre>
+<pre class="output">           -2 
+          2.5 
+</pre>
+<pre class="prompt">&gt;A\A   //A^(-1)A
+</pre>
+<pre class="output">            1             0 
+            0             1 
+</pre>
+<pre class="prompt">&gt;inv(A).A
+</pre>
+<pre class="output">            1             0 
+            0             1 
+</pre>
+<pre class="prompt">&gt;A*A //perkalin elemen-elemen matriks seletak
+</pre>
+<pre class="output">            1             4 
+            9            16 
+</pre>
+<p class="comment">Ini bukanlah perkalian matriks, melainkan perkalian elemen demi elemen. Hal yang
+sama berlaku untuk vektor.
+</p>
+<pre class="prompt">&gt;b^2 // perpangkatan elemen-elemen matriks/vektor
+</pre>
+<pre class="output">            9 
+           16 
+</pre>
+<p class="comment">Jika salah satu operan berupa vektor atau skalar, operan tersebut akan diperluas secara
+alami.
+</p>
+<pre class="prompt">&gt;2*A
+</pre>
+<pre class="output">            2             4 
+            6             8 
+</pre>
+<p class="comment">Misalnya, jika operannya adalah vektor kolom, elemen-elemennya akan diterapkan ke
+semua baris dari A.
+</p>
+<pre class="prompt">&gt;[1,2]*A
+</pre>
+<pre class="output">            1             4 
+            3             8 
+</pre>
+<p class="comment">Jika operannya adalah vektor baris, elemen-elemennya akan diterapkan ke semua kolom dari A.
+</p>
+<pre class="prompt">&gt;A*[2,3]
+</pre>
+<pre class="output">            2             6 
+            6            12 
+</pre>
+<p class="comment">Perkalian ini dapat dibayangkan seolah-olah vektor baris v telah
+digandakan untuk membentuk matriks dengan ukuran yang sama seperti A.
+</p>
+<pre class="prompt">&gt;dup([1,2],2) // dup: menduplikasi/menggandakan vektor [1,2] sebanyak 2 kali (baris)
+</pre>
+<pre class="output">            1             2 
+            1             2 
+</pre>
+<pre class="prompt">&gt;A*dup([1,2],2) 
+</pre>
+<pre class="output">            1             4 
+            3             8 
+</pre>
+<p class="comment">Hal ini juga berlaku untuk dua vektor di mana salah satunya adalah vektor baris dan yang
+lainnya adalah vektor kolom. Kita menghitung i*j untuk i,j dari 1 hingga 5. Triknya adalah mengalikan 1:5
+dengan transposenya. Bahasa matriks Euler secara otomatis
+menghasilkan tabel nilai.
+</p>
+<pre class="prompt">&gt;(1:5)*(1:5)' // hasilkali elemen-elemen vektor baris dan vektor kolom
+</pre>
+<pre class="output">            1             2             3             4             5 
+            2             4             6             8            10 
+            3             6             9            12            15 
+            4             8            12            16            20 
+            5            10            15            20            25 
+</pre>
+<p class="comment">Sekali lagi, ingatlah bahwa ini bukanlah perkalian matriks!
+</p>
+<pre class="prompt">&gt;(1:5).(1:5)' // hasilkali vektor baris dan vektor kolom
+</pre>
+<pre class="output">55
+</pre>
+<pre class="prompt">&gt;sum((1:5)*(1:5)) // sama hasilnya
+</pre>
+<pre class="output">55
+</pre>
+<p class="comment">Bahkan operator seperti &lt; atau == bekerja dengan cara yang sama.
+</p>
+<pre class="prompt">&gt;(1:10)&lt;6 // menguji elemen-elemen yang kurang dari 6
+</pre>
+<pre class="output">[1,  1,  1,  1,  1,  0,  0,  0,  0,  0]
+</pre>
+<p class="comment">Misalnya, kita dapat menghitung jumlah elemen yang memenuhi kondisi
+tertentu dengan fungsi sum().
+</p>
+<pre class="prompt">&gt;sum((1:10)&lt;6) // banyak elemen yang kurang dari 6
+</pre>
+<pre class="output">5
+</pre>
+<p class="comment">Euler memiliki operator perbandingan, seperti "==", yang memeriksa kesamaan.
+</p>
+<p class="comment">Kita akan mendapatkan vektor berisi 0 dan 1, di mana 1 berarti benar (true).
+</p>
+<pre class="prompt">&gt;t=(1:10)^2; t==25 //menguji elemen2 t yang sama dengan 25 (hanya ada 1)
+</pre>
+<pre class="output">[0,  0,  0,  0,  1,  0,  0,  0,  0,  0]
+</pre>
+<p class="comment">Dari vektor semacam itu, "nonzeros" memilih elemen-elemen yang bukan nol.
+</p>
+<p class="comment">Dalam kasus ini, kita mendapatkan indeks dari semua elemen yang lebih besar dari 50.
+</p>
+<pre class="prompt">&gt;nonzeros(t&gt;50) //indeks elemen2 t yang lebih besar daripada 50
+</pre>
+<pre class="output">[8,  9,  10]
+</pre>
+<p class="comment">Tentu saja, kita dapat menggunakan vektor indeks ini untuk mendapatkan nilai yang
+bersesuaian di dalam t.
+</p>
+<pre class="prompt">&gt;t[nonzeros(t&gt;50)] //elemen2 t yang lebih besar daripada 50
+</pre>
+<pre class="output">[64,  81,  100]
+</pre>
+<p class="comment">Sebagai contoh, mari kita cari semua bilangan kuadrat dari 1 hingga 1000 yang
+kongruen dengan 5 modulo 11 dan 3 modulo 13.
+</p>
+<pre class="prompt">&gt;t=1:1000; nonzeros(mod(t^2,11)==5 &amp;&amp; mod(t^2,13)==3)
+</pre>
+<pre class="output">[4,  48,  95,  139,  147,  191,  238,  282,  290,  334,  381,  425,
+433,  477,  524,  568,  576,  620,  667,  711,  719,  763,  810,  854,
+862,  906,  953,  997]
+</pre>
+<p class="comment">EMT tidak sepenuhnya efektif untuk perhitungan bilangan bulat. EMT menggunakan
+titik mengambang presisi ganda (double precision floating point) secara internal. Namun, ini sering kali sangat
+berguna.
+</p>
+<p class="comment">Kita dapat memeriksa keprimaan bilangan. Mari kita cari tahu berapa banyak bilangan kuadrat ditambah 1
+yang merupakan bilangan prima.
+</p>
+<pre class="prompt">&gt;t=1:1000; length(nonzeros(isprime(t^2+1)))
+</pre>
+<pre class="output">112
+</pre>
+<p class="comment">Fungsi nonzeros() hanya bekerja untuk vektor. Untuk matriks, terdapat
+mnonzeros().
+</p>
+<pre class="prompt">&gt;seed(2); A=random(3,4)
+</pre>
+<pre class="output">     0.765761      0.401188      0.406347      0.267829 
+      0.13673      0.390567      0.495975      0.952814 
+     0.548138      0.006085      0.444255      0.539246 
+</pre>
+<p class="comment">Fungsi ini mengembalikan indeks dari elemen-elemen yang bukan nol.
+</p>
+<pre class="prompt">&gt;k=mnonzeros(A&lt;0.4) //indeks elemen2 A yang kurang dari 0,4
+</pre>
+<pre class="output">            1             4 
+            2             1 
+            2             2 
+            3             2 
+</pre>
+<p class="comment">Indeks-indeks ini dapat digunakan untuk menetapkan elemen-elemen tersebut ke suatu nilai.
+</p>
+<pre class="prompt">&gt;mset(A,k,0) //mengganti elemen2 suatu matriks pada indeks tertentu
+</pre>
+<pre class="output">     0.765761      0.401188      0.406347             0 
+            0             0      0.495975      0.952814 
+     0.548138             0      0.444255      0.539246 
+</pre>
+<p class="comment">Fungsi mset() juga dapat menetapkan elemen pada indeks tersebut ke
+entri dari matriks lain.
+</p>
+<pre class="prompt">&gt;mset(A,k,-random(size(A)))
+</pre>
+<pre class="output">     0.765761      0.401188      0.406347     -0.126917 
+    -0.122404     -0.691673      0.495975      0.952814 
+     0.548138     -0.483902      0.444255      0.539246 
+</pre>
+<p class="comment">Dan elemen-elemen tersebut juga dapat diambil dalam bentuk vektor.
+</p>
+<pre class="prompt">&gt;mget(A,k)
+</pre>
+<pre class="output">[0.267829,  0.13673,  0.390567,  0.006085]
+</pre>
+<p class="comment">Fungsi berguna lainnya adalah extrema, yang mengembalikan nilai minimal dan
+maksimal pada setiap baris matriks beserta posisinya.
+</p>
+<pre class="prompt">&gt;ex=extrema(A)
+</pre>
+<pre class="output">     0.267829             4      0.765761             1 
+      0.13673             1      0.952814             4 
+     0.006085             2      0.548138             1 
+</pre>
+<p class="comment">Kita dapat menggunakan ini untuk mengekstrak nilai maksimal pada setiap baris.
+</p>
+<pre class="prompt">&gt;ex[,3]'
+</pre>
+<pre class="output">[0.765761,  0.952814,  0.548138]
+</pre>
+<p class="comment">Ini tentu saja sama dengan fungsi max().
+</p>
+<pre class="prompt">&gt;max(A)'
+</pre>
+<pre class="output">[0.765761,  0.952814,  0.548138]
+</pre>
+<p class="comment">Namun dengan mget(), kita dapat mengekstrak indeks dan menggunakan informasi ini
+untuk mengambil elemen pada posisi yang sama dari matriks lain.
+</p>
+<pre class="prompt">&gt;j=(1:rows(A))'|ex[,4], mget(-A,j)
+</pre>
+<pre class="output">            1             1 
+            2             4 
+            3             1 
+[-0.765761,  -0.952814,  -0.548138]
+</pre>
+<h1 class="comment"><a name="Fungsi_Matriks_Lainnya_(Membangun_Matriks)">Fungsi Matriks Lainnya (Membangun Matriks)</a></h1>
+<p class="comment">Untuk membangun sebuah matriks, kita dapat menumpuk satu matriks di atas matriks lainnya. Jika keduanya
+tidak memiliki jumlah kolom yang sama, matriks yang lebih pendek akan diisi
+dengan angka 0.
+</p>
+<pre class="prompt">&gt;v=1:3; v_v
+</pre>
+<pre class="output">            1             2             3 
+            1             2             3 
+</pre>
+<p class="comment">Demikian pula, kita dapat menggabungkan matriks secara berdampingan, jika keduanya memiliki
+jumlah baris yang sama.
+</p>
+<pre class="prompt">&gt;A=random(3,4); A|v'
+</pre>
+<pre class="output">     0.032444     0.0534171      0.595713      0.564454             1 
+      0.83916      0.175552      0.396988       0.83514             2 
+    0.0257573      0.658585      0.629832      0.770895             3 
+</pre>
+<p class="comment">Jika keduanya tidak memiliki jumlah baris yang sama, matriks yang lebih pendek akan
+diisi dengan angka 0.
+</p>
+<p class="comment">Ada pengecualian untuk aturan ini. Bilangan real yang digabungkan ke sebuah matriks
+akan digunakan sebagai satu kolom yang berisi bilangan real tersebut.
+</p>
+<pre class="prompt">&gt;A|1
+</pre>
+<pre class="output">     0.032444     0.0534171      0.595713      0.564454             1 
+      0.83916      0.175552      0.396988       0.83514             1 
+    0.0257573      0.658585      0.629832      0.770895             1 
+</pre>
+<p class="comment">Matriks juga dapat dibuat dari vektor baris dan vektor kolom.
+</p>
+<pre class="prompt">&gt;[v;v]
+</pre>
+<pre class="output">            1             2             3 
+            1             2             3 
+</pre>
+<pre class="prompt">&gt;[v',v']
+</pre>
+<pre class="output">            1             1 
+            2             2 
+            3             3 
+</pre>
+<p class="comment">Tujuan utama dari hal ini adalah untuk menafsirkan vektor ekspresi bagi
+vektor kolom.
+</p>
+<pre class="prompt">&gt;"[x,x^2]"(v')
+</pre>
+<pre class="output">            1             1 
+            2             4 
+            3             9 
+</pre>
+<p class="comment">Untuk mendapatkan ukuran A, kita dapat menggunakan fungsi-fungsi berikut.
+</p>
+<pre class="prompt">&gt;C=zeros(2,4); rows(C), cols(C), size(C), length(C)
+</pre>
+<pre class="output">2
+4
+[2,  4]
+4
+</pre>
+<p class="comment">Untuk vektor, terdapat fungsi length().
+</p>
+<pre class="prompt">&gt;length(2:10)
+</pre>
+<pre class="output">9
+</pre>
+<p class="comment">Terdapat banyak fungsi lain yang menghasilkan matriks.
+</p>
+<pre class="prompt">&gt;ones(2,2)
+</pre>
+<pre class="output">            1             1 
+            1             1 
+</pre>
+<p class="comment">Ini juga dapat digunakan dengan satu parameter. Untuk mendapatkan vektor dengan angka
+selain 1, gunakan cara berikut.
+</p>
+<pre class="prompt">&gt;ones(5)*6
+</pre>
+<pre class="output">[6,  6,  6,  6,  6]
+</pre>
+<p class="comment">Matriks berisi bilangan acak juga dapat dibuat dengan random (distribusi
+seragam) atau normal (distribusi Gauss).
+</p>
+<pre class="prompt">&gt;random(2,2)
+</pre>
+<pre class="output">      0.66566      0.831835 
+        0.977      0.544258 
+</pre>
+<p class="comment">Berikut fungsi berguna lainnya, yang menyusun ulang elemen-elemen suatu
+matriks menjadi matriks lain.
+</p>
+<pre class="prompt">&gt;redim(1:9,3,3) // menyusun elemen2 1, 2, 3, ..., 9 ke bentuk matriks 3x3
+</pre>
+<pre class="output">            1             2             3 
+            4             5             6 
+            7             8             9 
+</pre>
+<p class="comment">Dengan fungsi berikut, kita dapat memanfaatkan fungsi ini dan fungsi dup untuk
+menulis fungsi rep(), yang mengulang vektor v sebanyak n kali.
+</p>
+<pre class="prompt">&gt;function rep(v,n) := redim(dup(v,n),1,n*cols(v))
+</pre>
+<p class="comment">Mari kita uji.
+</p>
+<pre class="prompt">&gt;rep(1:3,5)
+</pre>
+<pre class="output">[1,  2,  3,  1,  2,  3,  1,  2,  3,  1,  2,  3,  1,  2,  3]
+</pre>
+<p class="comment">Fungsi multdup() menggandakan elemen-elemen dari sebuah vektor.
+</p>
+<pre class="prompt">&gt;multdup(1:3,5), multdup(1:3,[2,3,2])
+</pre>
+<pre class="output">[1,  1,  1,  1,  1,  2,  2,  2,  2,  2,  3,  3,  3,  3,  3]
+[1,  1,  2,  2,  2,  3,  3]
+</pre>
+<p class="comment">Fungsi flipx() dan flipy() membalik urutan baris atau
+kolom dari sebuah matriks. Artinya, fungsi flipx() membalik secara horizontal.
+</p>
+<pre class="prompt">&gt;flipx(1:5) //membalik elemen2 vektor baris
+</pre>
+<pre class="output">[5,  4,  3,  2,  1]
+</pre>
+<p class="comment">Untuk rotasi (pergeseran melingkar), Euler memiliki rotleft() dan rotright().
+</p>
+<pre class="prompt">&gt;rotleft(1:5) // memutar elemen2 vektor baris
+</pre>
+<pre class="output">[2,  3,  4,  5,  1]
+</pre>
+<p class="comment">Fungsi khusus lainnya adalah drop(v,i), yang menghapus elemen dengan
+indeks i dari vektor v.
+</p>
+<pre class="prompt">&gt;drop(10:20,3)
+</pre>
+<pre class="output">[10,  11,  13,  14,  15,  16,  17,  18,  19,  20]
+</pre>
+<p class="comment">Perhatikan bahwa vektor i pada drop(v,i) merujuk pada indeks elemen di
+v, bukan nilai elemennya. Jika Anda ingin menghapus elemen tertentu, Anda
+perlu mencari posisi elemennya terlebih dahulu. Fungsi indexof(v,x) dapat digunakan
+untuk menemukan elemen x di dalam vektor terurut v.
+</p>
+<pre class="prompt">&gt;v=primes(50), i=indexof(v,10:20), drop(v,i)
+</pre>
+<pre class="output">[2,  3,  5,  7,  11,  13,  17,  19,  23,  29,  31,  37,  41,  43,  47]
+[0,  5,  0,  6,  0,  0,  0,  7,  0,  8,  0]
+[2,  3,  5,  7,  23,  29,  31,  37,  41,  43,  47]
+</pre>
+<p class="comment">Seperti yang Anda lihat, tidak masalah jika menyertakan indeks di luar jangkauan (seperti 0),
+indeks ganda, atau indeks yang tidak berurutan.
+</p>
+<pre class="prompt">&gt;drop(1:10,shuffle([0,0,5,5,7,12,12]))
+</pre>
+<pre class="output">[1,  2,  3,  4,  6,  8,  9,  10]
+</pre>
+<p class="comment">Terdapat beberapa fungsi khusus untuk mengatur diagonal atau membuat
+matriks diagonal.
+</p>
+<p class="comment">Kita mulai dengan matriks identitas.
+</p>
+<pre class="prompt">&gt;A=id(5) // matriks identitas 5x5
+</pre>
+<pre class="output">            1             0             0             0             0 
+            0             1             0             0             0 
+            0             0             1             0             0 
+            0             0             0             1             0 
+            0             0             0             0             1 
+</pre>
+<p class="comment">Lalu kita atur diagonal bawah (-1) menjadi 1:4.
+</p>
+<pre class="prompt">&gt;setdiag(A,-1,1:4) //mengganti diagonal di bawah diagonal utama
+</pre>
+<pre class="output">            1             0             0             0             0 
+            1             1             0             0             0 
+            0             2             1             0             0 
+            0             0             3             1             0 
+            0             0             0             4             1 
+</pre>
+<p class="comment">Perhatikan bahwa kita tidak mengubah matriks A. Kita mendapatkan matriks baru sebagai
+hasil dari setdiag().
+</p>
+<p class="comment">Berikut adalah fungsi yang menghasilkan matriks tridiagonal.
+</p>
+<pre class="prompt">&gt;function tridiag (n,a,b,c) := setdiag(setdiag(b*id(n),1,c),-1,a); ...
+ tridiag(5,1,2,3)
+</pre>
+<pre class="output">            2             3             0             0             0 
+            1             2             3             0             0 
+            0             1             2             3             0 
+            0             0             1             2             3 
+            0             0             0             1             2 
+</pre>
+<p class="comment">Diagonal suatu matriks juga dapat diekstrak dari matriks tersebut. Untuk
+mendemonstrasikan ini, kita susun ulang vektor 1:9 menjadi matriks 3x3.
+</p>
+<pre class="prompt">&gt;A=redim(1:9,3,3)
+</pre>
+<pre class="output">            1             2             3 
+            4             5             6 
+            7             8             9 
+</pre>
+<p class="comment">Sekarang kita dapat mengekstrak diagonalnya.
+</p>
+<pre class="prompt">&gt;d=getdiag(A,0)
+</pre>
+<pre class="output">[1,  5,  9]
+</pre>
+<p class="comment">Misalnya, kita dapat membagi matriks dengan diagonalnya. Bahasa matriks
+memastikan bahwa vektor kolom d diterapkan ke matriks baris demi
+baris.
+</p>
+<pre class="prompt">&gt;fraction A/d'
+</pre>
+<pre class="output">        1         2         3 
+      4/5         1       6/5 
+      7/9       8/9         1 
+</pre>
+<h1 class="comment"><a name="Vektorisasi_(Vectorization)">Vektorisasi (Vectorization)</a></h1>
+<p class="comment">Hampir semua fungsi di Euler juga bekerja untuk masukan matriks dan vektor,
+selama hal itu masuk akal secara matematis.
+</p>
+<p class="comment">Misalnya, fungsi sqrt() menghitung akar kuadrat dari semua elemen
+vektor atau matriks.
+</p>
+<pre class="prompt">&gt;sqrt(1:3)
+</pre>
+<pre class="output">[1,  1.41421,  1.73205]
+</pre>
+<p class="comment">Jadi Anda dapat dengan mudah membuat tabel nilai. Ini adalah salah satu cara untuk memplot
+fungsi (alternatif lainnya menggunakan ekspresi).
+</p>
+<pre class="prompt">&gt;x=1:0.01:5; y=log(x)/x^2; // terlalu panjang untuk ditampikan
+</pre>
+<p class="comment">Dengan cara ini dan operator titik dua a:delta:b, vektor nilai fungsi
+dapat dibuat dengan mudah.
+</p>
+<p class="comment">Pada contoh berikut, kita membuat vektor nilai t[i] dengan jarak
+0.1 dari -1 hingga 1. Lalu kita membuat vektor nilai dari fungsi
+</p>
+<pre class="prompt">&gt;t=-1:0.1:1; s=t^3-t
+</pre>
+<pre class="output">[0,  0.171,  0.288,  0.357,  0.384,  0.375,  0.336,  0.273,  0.192,
+0.099,  0,  -0.099,  -0.192,  -0.273,  -0.336,  -0.375,  -0.384,
+-0.357,  -0.288,  -0.171,  0]
+</pre>
+<p class="comment">EMT memperluas operator untuk skalar, vektor, dan matriks dengan cara yang jelas.
+</p>
+<p class="comment">Misalnya, vektor kolom dikalikan vektor baris akan meluas menjadi matriks jika sebuah operator
+diterapkan. Pada contoh berikut, v' adalah vektor yang ditranspose (vektor kolom).
+</p>
+<pre class="prompt">&gt;shortest (1:5)*(1:5)'
+</pre>
+<pre class="output">     1      2      3      4      5 
+     2      4      6      8     10 
+     3      6      9     12     15 
+     4      8     12     16     20 
+     5     10     15     20     25 
+</pre>
+<p class="comment">Perhatikan bahwa ini sangat berbeda dengan perkalian matriks. Perkalian
+matriks dilambangkan dengan titik "." di EMT.
+</p>
+<pre class="prompt">&gt;(1:5).(1:5)'
+</pre>
+<pre class="output">55
+</pre>
+<p class="comment">Secara bawaan, vektor baris dicetak dalam format yang ringkas.
+</p>
+<pre class="prompt">&gt;[1,2,3,4]
+</pre>
+<pre class="output">[1,  2,  3,  4]
+</pre>
+<p class="comment">Untuk matriks, operator khusus . menyatakan perkalian matriks, dan A'
+menyatakan transpose. Matriks 1x1 dapat digunakan persis seperti bilangan real.
+</p>
+<pre class="prompt">&gt;v:=[1,2]; v.v', %^2
+</pre>
+<pre class="output">5
+25
+</pre>
+<p class="comment">Untuk mentranspose matriks kita menggunakan tanda petik tunggal (apostrof).
+</p>
+<pre class="prompt">&gt;v=1:4; v'
+</pre>
+<pre class="output">            1 
+            2 
+            3 
+            4 
+</pre>
+<p class="comment">Jadi kita dapat menghitung matriks A dikalikan vektor b.
+</p>
+<pre class="prompt">&gt;A=[1,2,3,4;5,6,7,8]; A.v'
+</pre>
+<pre class="output">           30 
+           70 
+</pre>
+<p class="comment">Perhatikan bahwa v tetap berupa vektor baris. Jadi v'.v berbeda dengan v.v'.
+</p>
+<pre class="prompt">&gt;v'.v
+</pre>
+<pre class="output">            1             2             3             4 
+            2             4             6             8 
+            3             6             9            12 
+            4             8            12            16 
+</pre>
+<p class="comment">v.v' menghitung kuadrat norma dari v untuk vektor baris v. Hasilnya adalah
+vektor 1x1, yang bekerja layaknya bilangan real.
+</p>
+<pre class="prompt">&gt;v.v'
+</pre>
+<pre class="output">30
+</pre>
+<p class="comment">Terdapat juga fungsi norm (bersama banyak fungsi Aljabar Linear
+lainnya).
+</p>
+<pre class="prompt">&gt;norm(v)^2
+</pre>
+<pre class="output">30
+</pre>
+<p class="comment">Operator dan fungsi mematuhi bahasa matriks dari Euler.
+</p>
+<p class="comment">Berikut adalah ringkasan aturannya.
+</p>
+<ul class="comment">
+<li>
+Fungsi yang diterapkan pada vektor atau matriks diterapkan ke setiap elemennya.
+</li>
+</ul>
+<ul class="comment">
+<li>
+Operator yang bekerja pada dua matriks berukuran sama diterapkan secara berpasangan ke
+elemen-elemen matriks tersebut.
+</li>
+</ul>
+<ul class="comment">
+<li>
+Jika kedua matriks memiliki dimensi berbeda, keduanya diperluas dengan cara yang
+masuk akal sehingga memiliki ukuran yang sama.
+</li>
+</ul>
+<p class="comment">Misalnya, nilai skalar dikali vektor akan mengalikan nilai tersebut dengan setiap elemen
+vektor. Atau matriks dikali vektor (dengan *, bukan .) memperluas vektor menjadi
+seukuran matriks dengan cara menggandakannya.
+</p>
+<p class="comment">Berikut adalah kasus sederhana dengan operator ^.
+</p>
+<pre class="prompt">&gt;[1,2,3]^2
+</pre>
+<pre class="output">[1,  4,  9]
+</pre>
+<p class="comment">Berikut kasus yang lebih rumit. Vektor baris dikali vektor kolom memperluas
+keduanya dengan cara menggandakan.
+</p>
+<pre class="prompt">&gt;v:=[1,2,3]; v*v'
+</pre>
+<pre class="output">            1             2             3 
+            2             4             6 
+            3             6             9 
+</pre>
+<p class="comment">Perhatikan bahwa hasil kali skalar (dot product) menggunakan perkalian matriks, bukan *!
+</p>
+<pre class="prompt">&gt;v.v'
+</pre>
+<pre class="output">14
+</pre>
+<p class="comment">Terdapat banyak sekali fungsi untuk matriks. Kami berikan daftar singkatnya. Anda sebaiknya membaca
+dokumentasi untuk informasi lebih lanjut mengenai perintah-perintah ini.
+</p>
+<pre class="comment">  sum,prod menghitung jumlah dan hasil kali dari baris-baris
+  cumsum,cumprod melakukan hal yang sama secara kumulatif
+  menghitung nilai ekstrem dari setiap baris
+  extrema mengembalikan vektor berisi informasi nilai ekstrem
+  diag(A,i) mengembalikan diagonal ke-i
+  setdiag(A,i,v) menetapkan diagonal ke-i
+  id(n) matriks identitas
+  det(A) determinan
+  charpoly(A) polinomial karakteristik
+  eigenvalues(A) nilai eigen
+</pre><pre class="prompt">&gt;v*v, sum(v*v), cumsum(v*v)
+</pre>
+<pre class="output">[1,  4,  9]
+14
+[1,  5,  14]
+</pre>
+<p class="comment">Operator : menghasilkan vektor baris berjarak sama, secara opsional dengan ukuran
+langkah tertentu.
+</p>
+<pre class="prompt">&gt;1:4, 1:2:10
+</pre>
+<pre class="output">[1,  2,  3,  4]
+[1,  3,  5,  7,  9]
+</pre>
+<p class="comment">Untuk menggabungkan matriks dan vektor terdapat operator "|" dan "_".
+</p>
+<pre class="prompt">&gt;[1,2,3]|[4,5], [1,2,3]_1
+</pre>
+<pre class="output">[1,  2,  3,  4,  5]
+            1             2             3 
+            1             1             1 
+</pre>
+<p class="comment">Elemen-elemen matriks dirujuk menggunakan "A[i,j]".
+</p>
+<pre class="prompt">&gt;A:=[1,2,3;4,5,6;7,8,9]; A[2,3]
+</pre>
+<pre class="output">6
+</pre>
+<p class="comment">Untuk vektor baris atau kolom, v[i] adalah elemen ke-i dari vektor. Untuk
+matriks, ini mengembalikan seluruh baris ke-i dari matriks tersebut.
+</p>
+<pre class="prompt">&gt;v:=[2,4,6,8]; v[3], A[3]
+</pre>
+<pre class="output">6
+[7,  8,  9]
+</pre>
+<p class="comment">Indeks juga dapat berupa vektor baris dari indeks-indeks. Tanda : menyatakan semua indeks.
+</p>
+<pre class="prompt">&gt;v[1:2], A[:,2]
+</pre>
+<pre class="output">[2,  4]
+            2 
+            5 
+            8 
+</pre>
+<p class="comment">Bentuk singkat dari : adalah mengosongkan indeks tersebut sepenuhnya.
+</p>
+<pre class="prompt">&gt;A[,2:3]
+</pre>
+<pre class="output">            2             3 
+            5             6 
+            8             9 
+</pre>
+<p class="comment">Untuk keperluan vektorisasi, elemen-elemen matriks dapat diakses seolah-olah
+merupakan vektor.
+</p>
+<pre class="prompt">&gt;A{4}
+</pre>
+<pre class="output">4
+</pre>
+<p class="comment">Matriks juga dapat diratakan (flattened) menggunakan fungsi redim(). Hal ini
+diimplementasikan dalam fungsi flatten().
+</p>
+<pre class="prompt">&gt;redim(A,1,prod(size(A))), flatten(A)
+</pre>
+<pre class="output">[1,  2,  3,  4,  5,  6,  7,  8,  9]
+[1,  2,  3,  4,  5,  6,  7,  8,  9]
+</pre>
+<p class="comment">Untuk menggunakan matriks sebagai tabel, mari kita kembalikan ke format bawaan, dan
+hitung tabel nilai sinus dan kosinus. Perhatikan bahwa sudut secara bawaan
+berada dalam radian.
+</p>
+<pre class="prompt">&gt;defformat; w=0Â°:45Â°:360Â°; w=w'; deg(w)
+</pre>
+<pre class="output">Variable Â not found!
+Error in degree
+Error in:
+defformat; w=0Â°:45Â°:360Â°; w=w'; deg(w) ...
+                   ^
+</pre>
+<p class="comment">Sekarang kita tambahkan kolom-kolom ke dalam sebuah matriks.
+</p>
+<pre class="prompt">&gt;M = deg(w)|w|cos(w)|sin(w)
+</pre>
+<pre class="output">Wrong argument.
+Cannot use a string matrix here.
+
+Try "trace errors" to inspect local variables after errors.
+deg:
+    return x/pi*180;
+Error in:
+M = deg(w)|w|cos(w)|sin(w) ...
+          ^
+</pre>
+<p class="comment">Menggunakan bahasa matriks, kita dapat membuat beberapa tabel dari beberapa
+fungsi sekaligus.
+</p>
+<p class="comment">Pada contoh berikut, kita menghitung t[j]^i untuk i dari 1 hingga n. Kita memperoleh matriks,
+di mana setiap baris merupakan tabel t^i untuk satu nilai i. Artinya, matriks tersebut memiliki
+elemen-elemen
+</p>
+<p class="comment">Fungsi yang tidak bekerja untuk masukan vektor sebaiknya "divektorisasi". Hal ini
+dapat dicapai dengan kata kunci "map" pada definisi fungsi. Maka fungsi
+akan dievaluasi untuk setiap elemen dari parameter vektor.
+</p>
+<p class="comment">Integral numerik integrate() hanya bekerja untuk batas interval skalar.
+Jadi kita perlu memvektorisasikannya.
+</p>
+<pre class="prompt">&gt;function map f(x) := integrate("x^x",1,x)
+</pre>
+<p class="comment">Kata kunci "map" memvektorisasi fungsi tersebut. Fungsi kini dapat bekerja
+<br />untuk vektor bilangan.
+</p>
+<pre class="prompt">&gt;f([1:5])
+</pre>
+<pre class="output">[0,  2.05045,  13.7251,  113.336,  1241.03]
+</pre>
+<h1 class="comment"><a name="Sub-Matriks_dan_Elemen_Matriks_(Sub-Matrices_and_Matrix-Elements)">Sub-Matriks dan Elemen Matriks (Sub-Matrices and Matrix-Elements)</a></h1>
+<p class="comment">Untuk mengakses elemen matriks, gunakan notasi kurung siku.
+</p>
+<pre class="prompt">&gt;A=[1,2,3;4,5,6;7,8,9], A[2,2]
+</pre>
+<pre class="output">            1             2             3 
+            4             5             6 
+            7             8             9 
+5
+</pre>
+<p class="comment">Kita dapat mengakses satu baris penuh dari sebuah matriks.
+</p>
+<pre class="prompt">&gt;A[2]
+</pre>
+<pre class="output">[4,  5,  6]
+</pre>
+<p class="comment">Pada kasus vektor baris atau kolom, cara ini mengembalikan satu elemen dari
+vektor tersebut.
+</p>
+<pre class="prompt">&gt;v=1:3; v[2]
+</pre>
+<pre class="output">2
+</pre>
+<p class="comment">Untuk memastikan Anda mendapatkan baris pertama baik untuk matriks 1xn maupun mxn,
+tentukan semua kolom dengan mengosongkan indeks kedua.
+</p>
+<pre class="prompt">&gt;A[2,]
+</pre>
+<pre class="output">[4,  5,  6]
+</pre>
+<p class="comment">Jika indeksnya berupa vektor dari indeks-indeks, Euler akan mengembalikan
+baris-baris yang bersesuaian dari matriks tersebut.
+</p>
+<p class="comment">Di sini kita menginginkan baris pertama dan kedua dari A.
+</p>
+<pre class="prompt">&gt;A[[1,2]]
+</pre>
+<pre class="output">            1             2             3 
+            4             5             6 
+</pre>
+<p class="comment">Kita bahkan dapat menyusun ulang baris A menggunakan vektor indeks. Tepatnya, kita tidak
+mengubah A di sini, melainkan menghitung versi susunan ulang dari A.
+</p>
+<pre class="prompt">&gt;A[[3,2,1]]
+</pre>
+<pre class="output">            7             8             9 
+            4             5             6 
+            1             2             3 
+</pre>
+<p class="comment">Trik indeks ini juga berlaku untuk kolom.
+</p>
+<p class="comment">Contoh ini memilih semua baris A serta kolom kedua dan ketiga.
+</p>
+<pre class="prompt">&gt;A[1:3,2:3]
+</pre>
+<pre class="output">            2             3 
+            5             6 
+            8             9 
+</pre>
+<p class="comment">Sebagai singkatan, ":" menyatakan semua indeks baris atau kolom.
+</p>
+<pre class="prompt">&gt;A[:,3]
+</pre>
+<pre class="output">            3 
+            6 
+            9 
+</pre>
+<p class="comment">Sebagai alternatif, biarkan indeks pertama kosong.
+</p>
+<pre class="prompt">&gt;A[,2:3]
+</pre>
+<pre class="output">            2             3 
+            5             6 
+            8             9 
+</pre>
+<p class="comment">Kita juga dapat mengambil baris terakhir dari A.
+</p>
+<pre class="prompt">&gt;A[-1]
+</pre>
+<pre class="output">[7,  8,  9]
+</pre>
+<p class="comment">Sekarang mari kita ubah elemen-elemen A dengan menetapkan submatriks dari A ke suatu
+nilai. Langkah ini benar-benar mengubah matriks A yang tersimpan.
+</p>
+<pre class="prompt">&gt;A[1,1]=4
+</pre>
+<pre class="output">            4             2             3 
+            4             5             6 
+            7             8             9 
+</pre>
+<p class="comment">Kita juga dapat menetapkan nilai ke satu baris dari A.
+</p>
+<pre class="prompt">&gt;A[1]=[-1,-1,-1]
+</pre>
+<pre class="output">           -1            -1            -1 
+            4             5             6 
+            7             8             9 
+</pre>
+<p class="comment">Kita bahkan dapat menetapkan nilai ke sebuah sub-matriks jika ukurannya sesuai.
+</p>
+<pre class="prompt">&gt;A[1:2,1:2]=[5,6;7,8]
+</pre>
+<pre class="output">            5             6            -1 
+            7             8             6 
+            7             8             9 
+</pre>
+<p class="comment">Selain itu, beberapa jalan pintas juga diperbolehkan.
+</p>
+<pre class="prompt">&gt;A[1:2,1:2]=0
+</pre>
+<pre class="output">            0             0            -1 
+            0             0             6 
+            7             8             9 
+</pre>
+<p class="comment">Peringatan: Indeks yang keluar dari batas akan mengembalikan matriks kosong, atau pesan
+galat (error), bergantung pada pengaturan sistem. Pengaturan bawaannya adalah pesan
+galat. Namun perlu diingat bahwa indeks negatif dapat digunakan untuk
+mengakses elemen matriks yang dihitung dari bagian akhir.
+</p>
+<pre class="prompt">&gt;A[4]
+</pre>
+<pre class="output">Row index 4 out of bounds!
+Error in:
+A[4] ...
+    ^
+</pre>
+<h1 class="comment"><a name="Pengurutan_dan_Pengacakan_(Sorting_and_Shuffling)">Pengurutan dan Pengacakan (Sorting and Shuffling)</a></h1>
+<p class="comment">Fungsi sort() mengurutkan vektor baris.
+</p>
+<pre class="prompt">&gt;sort([5,6,4,8,1,9])
+</pre>
+<pre class="output">[1,  4,  5,  6,  8,  9]
+</pre>
+<p class="comment">Sering kali kita perlu mengetahui indeks posisi vektor yang telah diurutkan di dalam
+vektor aslinya. Ini dapat digunakan untuk menyusun ulang vektor lain dengan
+cara yang sama.
+</p>
+<p class="comment">Mari kita acak sebuah vektor.
+</p>
+<pre class="prompt">&gt;v=shuffle(1:10)
+</pre>
+<pre class="output">[4,  5,  10,  6,  8,  9,  1,  7,  2,  3]
+</pre>
+<p class="comment">Indeksnya memuat urutan yang tepat dari v.
+</p>
+<pre class="prompt">&gt;{vs,ind}=sort(v); v[ind]
+</pre>
+<pre class="output">[1,  2,  3,  4,  5,  6,  7,  8,  9,  10]
+</pre>
+<p class="comment">Cara ini juga berlaku untuk vektor string.
+</p>
+<pre class="prompt">&gt;s=["a","d","e","a","aa","e"]
+</pre>
+<pre class="output">a
+d
+e
+a
+aa
+e
+</pre>
+<pre class="prompt">&gt;{ss,ind}=sort(s); ss
+</pre>
+<pre class="output">a
+a
+aa
+d
+e
+e
+</pre>
+<p class="comment">Seperti yang Anda lihat, posisi entri yang kembar agak acak.
+</p>
+<pre class="prompt">&gt;ind
+</pre>
+<pre class="output">[4,  1,  5,  2,  6,  3]
+</pre>
+<p class="comment">Fungsi unique mengembalikan daftar terurut dari elemen-elemen unik suatu
+vektor.
+</p>
+<pre class="prompt">&gt;intrandom(1,10,10), unique(%)
+</pre>
+<pre class="output">[4,  4,  9,  2,  6,  5,  10,  6,  5,  1]
+[1,  2,  4,  5,  6,  9,  10]
+</pre>
+<p class="comment">Cara ini juga berlaku untuk vektor string.
+</p>
+<pre class="prompt">&gt;unique(s)
+</pre>
+<pre class="output">a
+aa
+d
+e
+</pre>
+<h1 class="comment"><a name="Aljabar_Linear_(Linear_Algebra)">Aljabar Linear (Linear Algebra)</a></h1>
+<p class="comment">EMT memiliki banyak fungsi untuk menyelesaikan sistem linear, sistem jarang (sparse), atau
+masalah regresi.
+</p>
+<p class="comment">Untuk sistem linear Ax=b, Anda dapat menggunakan algoritma Gauss, matriks invers,
+atau pencocokan linear (linear fit). Operator A\b menggunakan salah satu versi algoritma Gauss.
+</p>
+<pre class="prompt">&gt;A=[1,2;3,4]; b=[5;6]; A\b
+</pre>
+<pre class="output">           -4 
+          4.5 
+</pre>
+<p class="comment">Untuk contoh lain, kita buat matriks 200x200 beserta jumlah baris-barisnya.
+Lalu kita selesaikan Ax=b menggunakan matriks invers. Kita ukur galatnya sebagai
+deviasi maksimal seluruh elemen dari angka 1, yang tentu saja merupakan solusi
+sebenarnya.
+</p>
+<pre class="prompt">&gt;A=normal(200,200); b=sum(A); longest totalmax(abs(inv(A).b-1))
+</pre>
+<pre class="output">  8.790745908981989e-13 
+</pre>
+<p class="comment">Jika sistem tidak memiliki solusi, pencocokan linear akan meminimalkan norma dari
+galat Ax-b.
+</p>
+<pre class="prompt">&gt;A=[1,2,3;4,5,6;7,8,9]
+</pre>
+<pre class="output">            1             2             3 
+            4             5             6 
+            7             8             9 
+</pre>
+<p class="comment">Determinan dari matriks ini adalah 0.
+</p>
+<pre class="prompt">&gt;det(A)
+</pre>
+<pre class="output">0
+</pre>
+<h1 class="comment"><a name="Matriks_Simbolik_(Symbolic_Matrices)">Matriks Simbolik (Symbolic Matrices)</a></h1>
+<p class="comment">Maxima memiliki matriks simbolik. Tentu saja, Maxima dapat digunakan untuk masalah aljabar linear sederhana semacam ini.
+Kita dapat mendefinisikan matriks untuk Euler dan Maxima menggunakan &amp;:=, lalu
+menggunakannya dalam ekspresi simbolik.
+Bentuk [...] yang biasa digunakan untuk mendefinisikan matriks dapat dipakai di Euler untuk mendefinisikan matriks
+simbolik.
+</p>
+<pre class="prompt">&gt;A &amp;= [a,1,1;1,a,1;1,1,a]; $A
+&gt;$&amp;det(A), $&amp;factor(%)
+&gt;$&amp;invert(A) with a=0
+&gt;A &amp;= [1,a;b,2]; $A
+</pre>
+<p class="comment">Seperti halnya semua variabel simbolik, matriks ini dapat digunakan dalam ekspresi
+simbolik lainnya.
+</p>
+<pre class="prompt">&gt;$&amp;det(A-x*ident(2)), $&amp;solve(%,x)
+</pre>
+<p class="comment">Nilai eigen juga dapat dihitung secara otomatis. Hasilnya berupa
+vektor yang berisi dua vektor, yaitu nilai eigen dan multiplisitasnya.
+</p>
+<pre class="prompt">&gt;$&amp;eigenvalues([a,1;1,a])
+</pre>
+<p class="comment">Untuk mengekstrak vektor eigen tertentu diperlukan pengindeksan yang cermat.
+</p>
+<pre class="prompt">&gt;$&amp;eigenvectors([a,1;1,a]), &amp;%[2][1][1]
+</pre>
+<pre class="output">
+                               [1, - 1]
+
+</pre>
+<p class="comment">Matriks simbolik dapat dievaluasi secara numerik di Euler persis seperti
+ekspresi simbolik lainnya.
+</p>
+<pre class="prompt">&gt;A(a=4,b=5)
+</pre>
+<pre class="output">            1             4 
+            5             2 
+</pre>
+<p class="comment">Di dalam ekspresi simbolik, gunakan with.
+</p>
+<pre class="prompt">&gt;$&amp;A with [a=4,b=5]
+</pre>
+<p class="comment">Akses ke baris matriks simbolik bekerja persis seperti pada matriks
+numerik.
+</p>
+<pre class="prompt">&gt;$&amp;A[1]
+</pre>
+<p class="comment">Ekspresi simbolik dapat memuat penetapan nilai (assignment). Dan hal itu mengubah
+matriks A.
+</p>
+<pre class="prompt">&gt;&amp;A[1,1]:=t+1; $&amp;A
+</pre>
+<p class="comment">Terdapat fungsi-fungsi simbolik di Maxima untuk membuat vektor dan matriks.
+Untuk hal ini, rujuklah dokumentasi Maxima atau tutorial
+mengenai Maxima di EMT.
+</p>
+<pre class="prompt">&gt;v &amp;= makelist(1/(i+j),i,1,3); $v
+</pre>
+<pre class="prompt">&gt;B &amp;:= [1,2;3,4]; $B, $&amp;invert(B)
+</pre>
+<p class="comment">Hasilnya dapat dievaluasi secara numerik di Euler. Untuk informasi lebih lanjut
+tentang Maxima, lihat pengantar Maxima.
+</p>
+<pre class="prompt">&gt;$&amp;invert(B)()
+</pre>
+<pre class="output">           -2             1 
+          1.5          -0.5 
+</pre>
+<p class="comment">Euler juga memiliki fungsi yang tangguh bernama xinv(), yang melakukan upaya perhitungan lebih besar
+dan memberikan hasil yang lebih eksak.
+</p>
+<p class="comment">Perhatikan bahwa dengan &amp;:=, matriks B telah didefinisikan sebagai simbolik dalam
+ekspresi simbolik dan sebagai numerik dalam ekspresi numerik. Jadi kita
+dapat menggunakannya di sini.
+</p>
+<pre class="prompt">&gt;longest B.xinv(B)
+</pre>
+<pre class="output">                      1                       0 
+                      0                       1 
+</pre>
+<p class="comment">Misalnya, nilai eigen dari A dapat dihitung secara numerik.
+</p>
+<pre class="prompt">&gt;A=[1,2,3;4,5,6;7,8,9]; real(eigenvalues(A))
+</pre>
+<pre class="output">[16.1168,  -1.11684,  0]
+</pre>
+<p class="comment">Atau secara simbolik. Lihat tutorial tentang Maxima untuk detail mengenai hal ini.
+</p>
+<pre class="prompt">&gt;$&amp;eigenvalues(@A)
+</pre>
+<h1 class="comment"><a name="Nilai_Numerik_dalam_Ekspresi_Simbolik">Nilai Numerik dalam Ekspresi Simbolik</a></h1>
+<p class="comment">Ekspresi simbolik hanyalah sebuah string yang memuat ekspresi. Jika kita
+ingin mendefinisikan nilai baik untuk ekspresi simbolik maupun ekspresi
+numerik, kita harus menggunakan "&amp;:=".
+</p>
+<pre class="prompt">&gt;A &amp;:= [1,pi;4,5]
+</pre>
+<pre class="output">            1       3.14159 
+            4             5 
+</pre>
+<p class="comment">Tetap ada perbedaan antara bentuk numerik dan bentuk simbolik.
+Saat mentransfer matriks ke bentuk simbolik, pendekatan pecahan
+untuk bilangan real akan digunakan.
+</p>
+<pre class="prompt">&gt;$&amp;A
+</pre>
+<p class="comment">Untuk menghindari hal ini, terdapat fungsi "mxmset(variable)".
+</p>
+<pre class="prompt">&gt;mxmset(A); $&amp;A
+</pre>
+<p class="comment">Maxima juga dapat menghitung dengan bilangan titik mengambang (floating point), bahkan dengan bilangan
+titik mengambang besar (big float) dengan 32 digit. Namun, evaluasinya jauh lebih
+lambat.
+</p>
+<pre class="prompt">&gt;$&amp;bfloat(sqrt(2)), $&amp;float(sqrt(2))
+</pre>
+<p class="comment">Presisi dari bilangan titik mengambang besar tersebut dapat diubah.
+</p>
+<pre class="prompt">&gt;&amp;fpprec:=100; &amp;bfloat(pi)
+</pre>
+<pre class="output">
+        3.14159265358979323846264338327950288419716939937510582097494\
+4592307816406286208998628034825342117068b0
+
+</pre>
+<p class="comment">Variabel numerik dapat digunakan dalam ekspresi simbolik mana pun menggunakan
+"@var".
+</p>
+<p class="comment">Perhatikan bahwa ini hanya diperlukan jika variabel telah didefinisikan
+dengan ":=" atau "=" sebagai variabel numerik.
+</p>
+<pre class="prompt">&gt;B:=[1,pi;3,4]; $&amp;det(@B)
+</pre>
+<h1 class="comment"><a name="Demo_-_Suku_Bunga_(Interest_Rates)">Demo - Suku Bunga (Interest Rates)</a></h1>
+<p class="comment">Di bawah ini, kita menggunakan Euler Math Toolbox (EMT) untuk menghitung suku bunga.
+Kita melakukannya secara numerik dan simbolik untuk menunjukkan bagaimana Euler dapat digunakan untuk
+menyelesaikan masalah kehidupan nyata.
+</p>
+<p class="comment">Misalkan Anda memiliki modal awal sebesar 5000 (katakanlah dalam dolar).
+</p>
+<pre class="prompt">&gt;K=5000
+</pre>
+<pre class="output">5000
+</pre>
+<p class="comment">Sekarang kita asumsikan suku bunga sebesar 3% per tahun. Mari kita tambahkan satu bunga sederhana dan
+hitung hasilnya.
+</p>
+<pre class="prompt">&gt;K*1.03
+</pre>
+<pre class="output">5150
+</pre>
+<p class="comment">Euler juga memahami sintaks berikut.
+</p>
+<pre class="prompt">&gt;K+K*3%
+</pre>
+<pre class="output">5150
+</pre>
+<p class="comment">Namun lebih mudah jika menggunakan faktor pengali
+</p>
+<pre class="prompt">&gt;q=1+3%, K*q
+</pre>
+<pre class="output">1.03
+5150
+</pre>
+<p class="comment">Untuk 10 tahun, kita cukup mengalikan faktor-faktornya dan mendapatkan nilai akhir dengan
+suku bunga majemuk.
+</p>
+<pre class="prompt">&gt;K*q^10
+</pre>
+<pre class="output">6719.58189672
+</pre>
+<p class="comment">Untuk keperluan kita, kita dapat mengatur format menjadi 2 digit di belakang koma desimal.
+</p>
+<pre class="prompt">&gt;format(12,2); K*q^10
+</pre>
+<pre class="output">    6719.58 
+</pre>
+<p class="comment">Mari kita cetak hasil yang dibulatkan hingga 2 digit tersebut dalam kalimat lengkap.
+</p>
+<pre class="prompt">&gt;"Starting from " + K + "$ you get " + round(K*q^10,2) + "$."
+</pre>
+<pre class="output">Starting from 5000$ you get 6719.58$.
+</pre>
+<p class="comment">Bagaimana jika kita ingin mengetahui hasil antara dari tahun ke-1 hingga tahun ke-9? Untuk
+ini, bahasa matriks Euler sangat membantu. Anda tidak perlu menulis perulangan (loop),
+cukup masukkan
+</p>
+<pre class="prompt">&gt;K*q^(0:10)
+</pre>
+<pre class="output">Real 1 x 11 matrix
+
+    5000.00     5150.00     5304.50     5463.64     ...
+</pre>
+<p class="comment">Bagaimana keajaiban ini bekerja? Pertama, ekspresi 0:10 mengembalikan vektor
+bilangan bulat.
+</p>
+<pre class="prompt">&gt;short 0:10
+</pre>
+<pre class="output">[0,  1,  2,  3,  4,  5,  6,  7,  8,  9,  10]
+</pre>
+<p class="comment">Kemudian semua operator dan fungsi di Euler dapat diterapkan ke vektor elemen
+demi elemen. Jadi
+</p>
+<pre class="prompt">&gt;short q^(0:10)
+</pre>
+<pre class="output">[1,  1.03,  1.0609,  1.0927,  1.1255,  1.1593,  1.1941,  1.2299,
+1.2668,  1.3048,  1.3439]
+</pre>
+<p class="comment">adalah vektor dari faktor q^0 hingga q^10. Ini dikalikan dengan K, dan kita memperoleh
+vektor nilai.
+</p>
+<pre class="prompt">&gt;VK=K*q^(0:10);
+</pre>
+<p class="comment">Tentu saja, cara realistis untuk menghitung bunga ini adalah dengan
+membulatkannya ke sen terdekat setiap akhir tahun. Mari kita tambahkan fungsi untuk ini.
+</p>
+<pre class="prompt">&gt;function oneyear (K) := round(K*q,2)
+</pre>
+<p class="comment">Mari kita bandingkan kedua hasil tersebut, dengan dan tanpa pembulatan.
+</p>
+<pre class="prompt">&gt;longest oneyear(1234.57), longest 1234.57*q
+</pre>
+<pre class="output">                1271.61 
+              1271.6071 
+</pre>
+<p class="comment">Sekarang tidak ada rumus sederhana untuk tahun ke-n, dan kita harus melakukan perulangan sepanjang
+tahun. Euler menyediakan banyak solusi untuk hal ini.
+</p>
+<p class="comment">Cara termudah adalah fungsi iterate, yang mengulang fungsi yang diberikan sebanyak
+beberapa kali.
+</p>
+<pre class="prompt">&gt;VKr=iterate("oneyear",5000,10)
+</pre>
+<pre class="output">Real 1 x 11 matrix
+
+    5000.00     5150.00     5304.50     5463.64     ...
+</pre>
+<p class="comment">Kita dapat mencetaknya dengan tampilan yang rapi menggunakan format tempat desimal
+tetap.
+</p>
+<pre class="prompt">&gt;VKr'
+</pre>
+<pre class="output">    5000.00 
+    5150.00 
+    5304.50 
+    5463.64 
+    5627.55 
+    5796.38 
+    5970.27 
+    6149.38 
+    6333.86 
+    6523.88 
+    6719.60 
+</pre>
+<p class="comment">Untuk mengambil elemen tertentu dari vektor, kita gunakan indeks di dalam kurung siku.
+</p>
+<pre class="prompt">&gt;VKr[2], VKr[1:3]
+</pre>
+<pre class="output">    5150.00 
+    5000.00     5150.00     5304.50 
+</pre>
+<p class="comment">Menariknya, kita juga dapat menggunakan vektor indeks. Ingat bahwa 1:3 menghasilkan
+vektor [1,2,3].
+</p>
+<p class="comment">Mari kita bandingkan elemen terakhir dari nilai yang dibulatkan dengan nilai penuhnya.
+</p>
+<pre class="prompt">&gt;VKr[-1], VK[-1]
+</pre>
+<pre class="output">    6719.60 
+    6719.58 
+</pre>
+<p class="comment">Selisihnya sangat kecil.
+</p>
+<h1 class="comment"><a name="Menyelesaikan_Persamaan_(Solving_Equations)">Menyelesaikan Persamaan (Solving Equations)</a></h1>
+<p class="comment">Sekarang kita ambil fungsi yang lebih lanjut, yang menambahkan sejumlah uang tertentu setiap
+tahun.
+</p>
+<pre class="prompt">&gt;function onepay (K) := K*q+R
+</pre>
+<p class="comment">Kita tidak harus menentukan nilai q atau R saat mendefinisikan fungsi. Hanya ketika
+kita menjalankan perintahnya, barulah kita harus mendefinisikan nilai-nilai ini. Kita pilih R=200.
+</p>
+<pre class="prompt">&gt;R=200; iterate("onepay",5000,10)
+</pre>
+<pre class="output">Real 1 x 11 matrix
+
+    5000.00     5350.00     5710.50     6081.82     ...
+</pre>
+<p class="comment">Bagaimana jika kita menarik jumlah uang yang sama setiap tahun?
+</p>
+<pre class="prompt">&gt;R=-200; iterate("onepay",5000,10)
+</pre>
+<pre class="output">Real 1 x 11 matrix
+
+    5000.00     4950.00     4898.50     4845.45     ...
+</pre>
+<p class="comment">Kita lihat bahwa uangnya berkurang. Jelas saja, jika kita hanya mendapat bunga 150 pada
+tahun pertama tetapi menarik 200, uang kita akan berkurang setiap tahun.
+</p>
+<p class="comment">Bagaimana cara menentukan berapa tahun uang tersebut akan bertahan? Kita harus
+menulis perulangan untuk ini. Cara termudah adalah melakukan iterasi cukup lama.
+</p>
+<pre class="prompt">&gt;VKR=iterate("onepay",5000,50)
+</pre>
+<pre class="output">Real 1 x 51 matrix
+
+    5000.00     4950.00     4898.50     4845.45     ...
+</pre>
+<p class="comment">Menggunakan bahasa matriks, kita dapat menentukan nilai negatif pertama dengan
+cara berikut.
+</p>
+<pre class="prompt">&gt;min(nonzeros(VKR&lt;0))
+</pre>
+<pre class="output">      48.00 
+</pre>
+<p class="comment">Alasannya adalah nonzeros(VKR&lt;0) mengembalikan vektor indeks i
+di mana VKR[i]&lt;0, dan min menghitung indeks terkecilnya.
+</p>
+<p class="comment">Karena vektor selalu dimulai dengan indeks 1, jawabannya adalah 47 tahun.
+</p>
+<p class="comment">Fungsi iterate() memiliki satu trik lagi. Fungsi ini dapat menerima kondisi berhenti sebagai
+argumen. Kemudian fungsi akan mengembalikan nilai akhir beserta jumlah iterasinya.
+</p>
+<pre class="prompt">&gt;{x,n}=iterate("onepay",5000,till="x&lt;0"); x, n,
+</pre>
+<pre class="output">     -19.83 
+      47.00 
+</pre>
+<p class="comment">Mari kita coba jawab pertanyaan yang lebih terbuka. Misalkan kita tahu bahwa nilainya
+menjadi 0 setelah 50 tahun. Berapa suku bunganya?
+</p>
+<p class="comment">Ini adalah pertanyaan yang hanya dapat dijawab secara numerik. Di bawah ini, kita akan
+menurunkan rumus yang diperlukan. Nanti Anda akan melihat bahwa tidak ada rumus
+mudah untuk mencari suku bunga. Namun untuk saat ini, kita cari solusi numeriknya.
+</p>
+<p class="comment">Langkah pertama adalah mendefinisikan fungsi yang melakukan iterasi sebanyak n kali. Kita
+tambahkan semua parameter ke fungsi ini.
+</p>
+<pre class="prompt">&gt;function f(K,R,P,n) := iterate("x*(1+P/100)+R",K,n;P,R)[-1]
+</pre>
+<p class="comment">Iterasinya persis seperti di atas
+</p>
+<p class="comment">Namun kita tidak lagi menggunakan nilai global R dalam ekspresi kita. Fungsi seperti
+iterate() memiliki trik khusus di Euler. Anda dapat meneruskan nilai variabel
+ke dalam ekspresi sebagai parameter titik koma. Dalam hal ini P dan R.
+</p>
+<p class="comment">Selain itu, kita hanya tertarik pada nilai terakhir. Jadi kita ambil indeks
+[-1].
+</p>
+<p class="comment">Mari kita lakukan pengujian.
+</p>
+<pre class="prompt">&gt;f(5000,-200,3,47)
+</pre>
+<pre class="output">     -19.83 
+</pre>
+<p class="comment">Sekarang kita dapat menyelesaikan masalah kita.
+</p>
+<pre class="prompt">&gt;solve("f(5000,-200,x,50)",3)
+</pre>
+<pre class="output">       3.15 
+</pre>
+<p class="comment">Rutin solve menyelesaikan ekspresi=0 untuk variabel x. Jawabannya adalah 3.15%
+per tahun. Kita mengambil nilai awal 3% untuk algoritma tersebut. Fungsi solve()
+selalu membutuhkan nilai awal.
+</p>
+<p class="comment">Kita dapat menggunakan fungsi yang sama untuk menjawab pertanyaan berikut: Berapa banyak yang dapat kita
+tarik per tahun agar modal awal habis setelah 20 tahun dengan asumsi
+suku bunga 3% per tahun.
+</p>
+<pre class="prompt">&gt;solve("f(5000,x,3,20)",-200)
+</pre>
+<pre class="output">    -336.08 
+</pre>
+<p class="comment">Perhatikan bahwa Anda tidak dapat menyelesaikan persamaan untuk mencari jumlah tahun, karena fungsi kita
+mengasumsikan n sebagai bilangan bulat.
+</p>
+<h2 class="comment">Solusi Simbolik untuk Masalah Suku Bunga</h2>
+<p class="comment">Kita dapat menggunakan bagian simbolik Euler untuk mempelajari masalah ini. Pertama kita definisikan
+fungsi onepay() kita secara simbolik.
+</p>
+<pre class="prompt">&gt;function op(K) &amp;= K*q+R; $&amp;op(K)
+</pre>
+<p class="comment">Sekarang kita dapat mengiterasinya.
+</p>
+<pre class="prompt">&gt;$&amp;op(op(op(op(K)))), $&amp;expand(%)
+</pre>
+<p class="comment">Kita melihat sebuah pola. Setelah n periode kita memiliki
+</p>
+<p class="comment">Rumus tersebut adalah rumus deret geometri, yang sudah dikenali oleh Maxima.
+</p>
+<pre class="prompt">&gt;&amp;sum(q^k,k,0,n-1); $&amp; % = ev(%,simpsum)
+</pre>
+<p class="comment">Ini agak sedikit rumit. Penjumlahan dievaluasi dengan flag "simpsum" untuk menyederhanakannya
+menjadi bentuk pecahan.
+</p>
+<p class="comment">Mari kita buat fungsi untuk ini.
+</p>
+<pre class="prompt">&gt;function fs(K,R,P,n) &amp;= (1+P/100)^n*K + ((1+P/100)^n-1)/(P/100)*R; $&amp;fs(K,R,P,n)
+</pre>
+<p class="comment">Fungsi ini melakukan hal yang sama seperti fungsi f kita sebelumnya, namun jauh lebih
+efektif.
+</p>
+<pre class="prompt">&gt;longest f(5000,-200,3,47), longest fs(5000,-200,3,47)
+</pre>
+<pre class="output">     -19.82504734650985 
+     -19.82504734652684 
+</pre>
+<p class="comment">Sekarang kita dapat menggunakannya untuk mencari waktu n. Kapan modal kita habis?
+Tebakan awal kita adalah 30 tahun.
+</p>
+<pre class="prompt">&gt;solve("fs(5000,-330,3,x)",30)
+</pre>
+<pre class="output">      20.51 
+</pre>
+<p class="comment">Jawaban ini menunjukkan bahwa nilainya akan menjadi negatif setelah 21 tahun.
+</p>
+<p class="comment">Kita juga dapat menggunakan sisi simbolik Euler untuk menghitung rumus
+pembayaran cicilan.
+</p>
+<p class="comment">Misalkan kita mengambil pinjaman sebesar K, dan membayar n kali cicilan sebesar R (dimulai setelah tahun
+pertama) dengan menyisakan sisa utang sebesar Kn (pada saat pembayaran terakhir). Rumus
+untuk hal ini jelas adalah
+</p>
+<pre class="prompt">&gt;equ &amp;= fs(K,R,P,n)=Kn; $&amp;equ
+</pre>
+<p class="comment">Biasanya rumus ini ditulis dalam bentuk
+</p>
+<pre class="prompt">&gt;equ &amp;= (equ with P=100*i); $&amp;equ
+</pre>
+<p class="comment">Kita dapat menyelesaikannya untuk mencari nilai cicilan R secara simbolik.
+</p>
+<pre class="prompt">&gt;$&amp;solve(equ,R)
+</pre>
+<p class="comment">Seperti yang dapat Anda lihat dari rumusnya, fungsi ini menghasilkan galat titik mengambang (floating point error)
+untuk i=0. Meskipun demikian, Euler tetap dapat menggambar grafiknya.
+</p>
+<p class="comment">Tentu saja, kita memiliki nilai limit berikut.
+</p>
+<pre class="prompt">&gt;$&amp;limit(R(5000,0,x,10),x,0)
+</pre>
+<p class="comment">Jelas bahwa tanpa bunga, kita harus membayar kembali 10 kali cicilan sebesar 500.
+</p>
+<p class="comment">Persamaan tersebut juga dapat diselesaikan untuk mencari n. Tampilannya akan lebih rapi jika kita menerapkan
+penyederhanaan pada persamaan tersebut.
+</p>
+<pre class="prompt">&gt;fn &amp;= solve(equ,n) | ratsimp; $&amp;fn
+</pre>
+<p class="image">
+<img class="euler" src="images/gemini-code-1796116448804-003-large.png" srcset="images/gemini-code-1796116448804-003-large.png 1x, images/gemini-code-1796116448804-003-large.png 3x" width="5" height="15" alt="gemini-code-1796116448804" />
+</p>
+<pre class="prompt">&gt;$&amp;factor(9*x^2-30*x+25)
+</pre>
+<p class="image">
+<img class="euler" src="images/gemini-code-1796116448804-004-large.png" srcset="images/gemini-code-1796116448804-004-large.png 1x, images/gemini-code-1796116448804-004-large.png 3x" width="60" height="18" alt="gemini-code-1796116448804" />
+</p>
+<pre class="prompt">&gt;$&amp;factor(8*x^3-1)
+</pre>
+<p class="image">
+<img class="euler" src="images/gemini-code-1796116448804-005-large.png" srcset="images/gemini-code-1796116448804-005-large.png 1x, images/gemini-code-1796116448804-005-large.png 3x" width="160" height="18" alt="gemini-code-1796116448804" />
+</p>
+<pre class="prompt">&gt;$&amp;factor(2*x^2+5*x-3)
+</pre>
+<p class="image">
+<img class="euler" src="images/gemini-code-1796116448804-006-large.png" srcset="images/gemini-code-1796116448804-006-large.png 1x, images/gemini-code-1796116448804-006-large.png 3x" width="105" height="15" alt="gemini-code-1796116448804" />
+</p>
+<pre class="prompt">&gt;$&amp;factor(9*x^2-36*y^2)
+</pre>
+<p class="image">
+<img class="euler" src="images/gemini-code-1796116448804-007-large.png" srcset="images/gemini-code-1796116448804-007-large.png 1x, images/gemini-code-1796116448804-007-large.png 3x" width="141" height="15" alt="gemini-code-1796116448804" />
+</p>
+</body>
+</html>
