@@ -1,2 +1,2 @@
 # Pengumpulan_UAS_Aplikasi_Komputer
-Tidak ada deskripsi
+Febiano Hamzah Mandala 25030630042 - izin menjelaskan direkori pengerjaan tugas, disitu ada beberapa folder contoh "tg1" itu untuk folder tugas 1, dan seterusya, nah kalau folder yang memiliki pt 2 misalnya "tg1 pt2" itu folder untuk tugas revisi atau hasil belajar yang kedua, file docx/pdf yang ada di main folder itu hasil belajar pertama, ada juga hasil belajar yang kedua berada di folder tugas yang memiliki versi pt2, sekian terimakasih
